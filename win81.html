@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tạo File Tự Động Windows 8.1</title>
+    <link rel="stylesheet" href="styles/bruh.css">
+    <script src="scripts/jquery.min.js"></script>
+    <script src="scripts/common.js"></script>
+    <script src="scripts/lists.js"></script>
+    <script src="../Original_Website_Do_not_delete(used for copy feature)/scripts/win81x86x64_script.js"></script>
+    <style>
+        #ResultXml {
+            display: block !important;
+            width: 100%;
+            height: 350px;
+            background: #0d0d0d;
+            color: #0f0;
+            font-family: 'Consolas', monospace;
+            padding: 15px;
+            border: 1px solid #333;
+            border-radius: 4px;
+            margin-top: 15px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Windows 8.1 Generator <span style="font-size:12px; color:#666;">v3.0 VN</span></h1>
+        <div>
+            <div id="generated" style="display:none"><a id="DownloadLink">Download</a></div>
+            <button class="btn-save" onclick="update(); document.getElementById('DownloadLink').click();">💾 Tải xuống
+                XML</button>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <main class="content">
+            <div style="margin-bottom: 20px; border-bottom: 1px solid #333; display: flex; gap: 10px; flex-wrap: wrap;">
+                <button class="btn-save" style="background:transparent; border:1px solid #555;"
+                    onclick="showTab('tab-general')">⚙️ Chung</button>
+                <button class="btn-save" style="background:transparent; border:1px solid #555;"
+                    onclick="showTab('tab-regional')">🌍 Khu vực</button>
+                <button class="btn-save" style="background:transparent; border:1px solid #555;"
+                    onclick="showTab('tab-user')">👤 Tài khoản</button>
+                <button class="btn-save" style="background:transparent; border:1px solid #555;"
+                    onclick="showTab('tab-disk')">💾 Ổ cứng</button>
+            </div>
+
+            <div id="tab-general" class="section active">
+                <h2>⚙️ Cấu hình chung</h2>
+                <div class="grid-2">
+                    <div class="form-group"><label>Vị trí</label><input type="text" id="Location"></div>
+                    <div class="form-group"><label>Ghi chú</label><textarea id="Comments"
+                            rows="1">Windows 8.1 Unattend</textarea></div>
+                </div>
+                <div class="form-group">
+                    <label>Product Key (Windows 8.1 Pro)</label>
+                    <div style="display:flex; gap:5px;">
+                        <input type="text" id="ProductKey1" maxlength="5" value="GCRJD" oninput="caps(this.id)">-
+                        <input type="text" id="ProductKey2" maxlength="5" value="8NW9H" oninput="caps(this.id)">-
+                        <input type="text" id="ProductKey3" maxlength="5" value="F2CDX" oninput="caps(this.id)">-
+                        <input type="text" id="ProductKey4" maxlength="5" value="CCM8D" oninput="caps(this.id)">-
+                        <input type="text" id="ProductKey5" maxlength="5" value="9D6T9" oninput="caps(this.id)">
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div class="form-group"><label>Chấp nhận EULA</label><select id="AcceptEULA">
+                            <option value="true">Có</option>
+                        </select></div>
+                    <div class="form-group"><label>Tên máy</label><input type="text" id="ComputerName" value="WIN81-PC">
+                    </div>
+                    <div class="form-group"><label>Ngôn ngữ</label><select id="SetupUILanguage">
+                            <option value="en-US">English</option>
+                            <option value="vi-VN">Tiếng Việt</option>
+                        </select></div>
+                    <div class="form-group"><label>Tổ chức</label><input type="text" id="OrginazationName" value="Home">
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-regional" class="section">
+                <h2>🌍 Khu vực</h2>
+                <div class="grid-2">
+                    <div class="form-group"><label>Bàn phím</label><select id="InputLocale">
+                            <option value="0409:00000409">US</option>
+                            <option value="042a:0000042a">VN</option>
+                        </select></div>
+                    <div class="form-group"><label>Vùng</label><select id="UserLocale">
+                            <option value="en-US">en-US</option>
+                            <option value="vi-VN">vi-VN</option>
+                        </select></div>
+                    <div class="form-group"><label>Múi giờ</label><select id="TimeZone">
+                            <option value="SE Asia Standard Time">(UTC+07:00) Hanoi</option>
+                        </select></div>
+                    <div class="form-group"><label>UI Language</label><select id="UILanguage">
+                            <option value="en-US">en-US</option>
+                        </select></div>
+                </div>
+            </div>
+
+            <div id="tab-user" class="section">
+                <h2>👤 Tài khoản</h2>
+                <div class="grid-2">
+                    <div class="form-group"><label>Tên</label><input type="text" id="FullName" value="Admin"></div>
+                    <div class="form-group"><label>Mật khẩu</label><input type="password" id="Password"></div>
+                    <div class="form-group"><label>Nhóm</label><select id="Group">
+                            <option value="Administrators">Administrators</option>
+                        </select></div>
+                    <div class="form-group"><label>Auto Logon</label><select id="Autologon">
+                            <option value="true">Có</option>
+                            <option value="false">Không</option>
+                        </select></div>
+                </div>
+                <input type="hidden" id="Description" value="">
+                <input type="hidden" id="PasswordExpires" value="false">
+            </div>
+
+            <div id="tab-disk" class="section">
+                <h2>💾 Ổ cứng</h2>
+                <div class="danger-box"><label class="danger-title">⚠️ Xóa sạch?</label><select id="WipeDisk">
+                        <option value="false">Không</option>
+                        <option value="true">Có</option>
+                    </select></div>
+                <div class="grid-2" style="margin-top:15px;">
+                    <div class="form-group"><label>Disk ID</label><input type="number" id="InstallDisk" value="0"></div>
+                    <div class="form-group"><label>Phân vùng</label><input type="number" id="MainPartition" value="1">
+                    </div>
+                    <div class="form-group"><label>Định dạng</label><select id="Format">
+                            <option value="NTFS">NTFS</option>
+                        </select></div>
+                    <div class="form-group"><label>Nhãn</label><input type="text" id="Label" value="Windows"></div>
+                    <div class="form-group"><label>Ký tự</label><input type="text" id="DriveLetter" value="C"></div>
+                    <div class="form-group"><label>Order</label><input type="number" id="PartitionOrder" value="2">
+                    </div>
+                </div>
+            </div>
+
+            <input type="hidden" id="SkipProductKey" value="false">
+            <input type="hidden" id="SkipAutoActivation" value="true">
+            <input type="hidden" id="SkipRearm" value="1">
+            <input type="hidden" id="EnableUAC" value="true">
+            <input type="hidden" id="NetworkLocation" value="Home">
+            <input type="hidden" id="ProtectComputer" value="1">
+            <input type="hidden" id="HideEULA" value="true">
+            <input type="hidden" id="HideWireless" value="true">
+            <input type="hidden" id="MachineOOBE" value="true">
+            <input type="hidden" id="UserOOBE" value="true">
+            <input type="hidden" id="ControlPanelView" value="0">
+            <input type="hidden" id="ControlPanelIconSize" value="0">
+            <input type="hidden" id="DaylightSettings" value="false">
+            <input type="hidden" id="CEIPEnabled" value="0">
+
+            <h2 style="margin-top:30px;">📄 XML Preview</h2>
+            <textarea readonly id="ResultXml"></textarea>
+
+            <footer style="text-align:center; margin-top:40px; padding:20px; border-top:1px solid #333; color:#666;">
+                <p>Modify & Prompt with <strong>Trần Hoàng Thứ</strong> | Code on <strong>Antigravity</strong></p>
+            </footer>
+        </main>
+    </div>
+</body>
+
+</html>

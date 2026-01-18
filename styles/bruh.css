@@ -1,0 +1,233 @@
+:root {
+    --bg-dark: #121212;
+    --bg-sidebar: #1e1e1e;
+    --bg-content: #181818;
+    --accent: #0078d4;
+    --text-main: #e0e0e0;
+    --border: #333;
+    --input-bg: #2d2d2d;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* HEADER */
+header {
+    height: 50px;
+    background-color: #252526;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+}
+
+header h1 {
+    font-size: 16px;
+    margin: 0;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-save {
+    background-color: var(--accent);
+    color: white;
+    border: none;
+    padding: 8px 25px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.btn-save:hover {
+    background-color: #106ebe;
+}
+
+/* LAYOUT */
+.main-container {
+    display: flex;
+    flex: 1;
+    height: calc(100vh - 50px);
+}
+
+/* SIDEBAR */
+.sidebar {
+    display: none !important;
+}
+
+.menu-item {
+    padding: 15px 20px;
+    cursor: pointer;
+    color: #aaa;
+    border-left: 3px solid transparent;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    /* For links */
+}
+
+.menu-item:hover {
+    background-color: #2a2d2e;
+    color: #fff;
+}
+
+.menu-item.active {
+    background-color: #37373d;
+    color: #fff;
+    border-left-color: var(--accent);
+}
+
+/* CONTENT */
+.content {
+    flex: 1;
+    padding: 30px;
+    overflow-y: auto;
+    background-color: var(--bg-content);
+}
+
+.section {
+    display: none;
+    max-width: 900px;
+    animation: fadeIn 0.3s;
+}
+
+.section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h2 {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    margin-top: 0;
+    font-weight: 500;
+    color: var(--accent);
+}
+
+/* FORMS */
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 15px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    color: #ccc;
+}
+
+input[type="text"],
+input[type="password"],
+select,
+textarea {
+    width: 100%;
+    padding: 8px 10px;
+    background-color: var(--input-bg);
+    border: 1px solid var(--border);
+    color: #fff;
+    border-radius: 2px;
+    box-sizing: border-box;
+    font-size: 13px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--accent);
+    outline: none;
+}
+
+/* CHECKBOX CARDS */
+.checkbox-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 10px;
+}
+
+.checkbox-card {
+    background: #252526;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.checkbox-card:hover {
+    border-color: #555;
+}
+
+.checkbox-card input {
+    transform: scale(1.2);
+    cursor: pointer;
+}
+
+/* DANGER ZONE */
+.danger-box {
+    border: 1px solid #d13438;
+    background: rgba(209, 52, 56, 0.05);
+    padding: 15px;
+    border-radius: 4px;
+}
+
+.danger-title {
+    color: #d13438;
+    font-weight: bold;
+    font-size: 12px;
+    margin-bottom: 5px;
+    display: block;
+    text-transform: uppercase;
+}
+
+/* Generated Area */
+#generated {
+    display: none;
+    margin-top: 20px;
+    padding: 15px;
+    background: #252526;
+    border: 1px solid var(--accent);
+}
+
+#valid {
+    color: #4caf50;
+    font-weight: bold;
+}
+
+#DownloadLink {
+    color: #0078d4;
+    text-decoration: none;
+    font-weight: bold;
+}

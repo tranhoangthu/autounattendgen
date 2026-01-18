@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tạo File Config Office 2013</title>
+    <link rel="stylesheet" href="styles/bruh.css">
+    <script src="scripts/jquery.min.js"></script>
+    <script src="scripts/common.js"></script>
+    <script src="scripts/lists.js"></script>
+    <script src="../Original_Website_Do_not_delete(used for copy feature)/scripts/office2013.js"></script>
+    <style>
+        #ResultXml {
+            display: block !important;
+            width: 100%;
+            height: 350px;
+            background: #0d0d0d;
+            color: #0f0;
+            font-family: 'Consolas', monospace;
+            padding: 15px;
+            border: 1px solid #333;
+            border-radius: 4px;
+            margin-top: 15px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Office 2013 Generator <span style="font-size:12px; color:#666;">v3.0 VN</span></h1>
+        <div>
+            <div id="generated" style="display:none"><a id="DownloadLink">Download</a></div>
+            <button class="btn-save" onclick="update(); document.getElementById('DownloadLink').click();">💾 Tải xuống
+                XML</button>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <main class="content">
+            <div style="margin-bottom: 20px; border-bottom: 1px solid #333; display: flex; gap: 10px; flex-wrap: wrap;">
+                <button class="btn-save" style="background:transparent; border:1px solid #555;"
+                    onclick="showTab('tab-general')">⚙️ Chung</button>
+                <button class="btn-save" style="background:transparent; border:1px solid #555;"
+                    onclick="showTab('tab-features')">📦 Tính năng</button>
+            </div>
+
+            <div id="tab-general" class="section active">
+                <h2>⚙️ Cấu hình chung</h2>
+                <div class="grid-2">
+                    <div class="form-group"><label>Vị trí</label><input type="text" id="Location"></div>
+                    <div class="form-group"><label>Ghi chú</label><textarea id="Comments"
+                            rows="1">Office 2013</textarea></div>
+                    <div class="form-group"><label>Tên người dùng</label><input type="text" id="Username"></div>
+                    <div class="form-group"><label>Viết tắt</label><input type="text" id="UserInitials"></div>
+                    <div class="form-group"><label>Tên công ty</label><input type="text" id="CompanyName"></div>
+                </div>
+                <div class="form-group">
+                    <label>Product Key</label>
+                    <div style="display:flex; gap:5px;">
+                        <input type="text" id="ProductKey1" maxlength="5" placeholder="XXXXX" oninput="caps(this.id)">-
+                        <input type="text" id="ProductKey2" maxlength="5" placeholder="XXXXX" oninput="caps(this.id)">-
+                        <input type="text" id="ProductKey3" maxlength="5" placeholder="XXXXX" oninput="caps(this.id)">-
+                        <input type="text" id="ProductKey4" maxlength="5" placeholder="XXXXX" oninput="caps(this.id)">-
+                        <input type="text" id="ProductKey5" maxlength="5" placeholder="XXXXX" oninput="caps(this.id)">
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div class="form-group"><label>Display Level</label><select id="DisplayLevel">
+                            <option value="None">Silent</option>
+                            <option value="Basic">Basic</option>
+                            <option value="Full">Full UI</option>
+                        </select></div>
+                    <div class="form-group"><label>Completion Notice</label><select id="CompletionNotice">
+                            <option value="Yes">Có</option>
+                            <option value="No">Không</option>
+                        </select></div>
+                    <div class="form-group"><label>Suppress Modal</label><select id="SuppressModal">
+                            <option value="Yes">Có</option>
+                            <option value="No">Không</option>
+                        </select></div>
+                    <div class="form-group"><label>Accept EULA</label><select id="AcceptEula">
+                            <option value="Yes">Có</option>
+                            <option value="No">Không</option>
+                        </select></div>
+                    <div class="form-group"><label>Auto Activate</label><select id="Autoactivate">
+                            <option value="1">Có</option>
+                            <option value="0">Không</option>
+                        </select></div>
+                    <div class="form-group"><label>Reboot</label><select id="Setup_Reboot">
+                            <option value="Never">Never</option>
+                            <option value="IfNeeded">If Needed</option>
+                        </select></div>
+                </div>
+                <div class="form-group"><label>Đường dẫn</label><input type="text" id="InstallPath"
+                        placeholder="%ProgramFiles%\Microsoft Office"></div>
+            </div>
+
+            <div id="tab-features" class="section">
+                <h2>📦 Tính năng</h2>
+                <div class="grid-2">
+                    <div class="form-group"><label>Access</label><select id="ACCESSFiles">
+                            <option value="Local">Cài</option>
+                            <option value="Absent">Không</option>
+                        </select></div>
+                    <div class="form-group"><label>Excel</label><select id="EXCELFiles">
+                            <option value="Local">Cài</option>
+                            <option value="Absent">Không</option>
+                        </select></div>
+                    <div class="form-group"><label>Word</label><select id="WORDFiles">
+                            <option value="Local">Cài</option>
+                            <option value="Absent">Không</option>
+                        </select></div>
+                    <div class="form-group"><label>PowerPoint</label><select id="PPTFiles">
+                            <option value="Local">Cài</option>
+                            <option value="Absent">Không</option>
+                        </select></div>
+                    <div class="form-group"><label>Outlook</label><select id="OUTLOOKFiles">
+                            <option value="Local">Cài</option>
+                            <option value="Absent">Không</option>
+                        </select></div>
+                    <div class="form-group"><label>Publisher</label><select id="PubPrimary">
+                            <option value="Local">Cài</option>
+                            <option value="Absent">Không</option>
+                        </select></div>
+                    <div class="form-group"><label>OneNote</label><select id="OneNoteFiles">
+                            <option value="Local">Cài</option>
+                            <option value="Absent">Không</option>
+                        </select></div>
+                    <div class="form-group"><label>Lync</label><select id="LyncCoreFiles">
+                            <option value="Local">Cài</option>
+                            <option value="Absent">Không</option>
+                        </select></div>
+                    <div class="form-group"><label>OneDrive</label><select id="GrooveFiles2">
+                            <option value="Local">Cài</option>
+                            <option value="Absent">Không</option>
+                        </select></div>
+                    <div class="form-group"><label>Visio Viewer</label><select id="VisioPreviewerFiles">
+                            <option value="Local">Cài</option>
+                            <option value="Absent">Không</option>
+                        </select></div>
+                </div>
+            </div>
+
+            <h2 style="margin-top:30px;">📄 XML Preview</h2>
+            <textarea readonly id="ResultXml"></textarea>
+
+            <footer style="text-align:center; margin-top:40px; padding:20px; border-top:1px solid #333; color:#666;">
+                <p>Modify & Prompt with <strong>Trần Hoàng Thứ</strong> | Code on <strong>Antigravity</strong></p>
+            </footer>
+        </main>
+    </div>
+</body>
+
+</html>

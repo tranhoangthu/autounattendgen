@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services Windows 8</title>
+    <link rel="stylesheet" href="styles/bruh.css">
+    <script src="scripts/jquery.min.js"></script>
+    <script src="scripts/common.js"></script>
+    <script src="../Original_Website_Do_not_delete(used for copy feature)/scripts/win8services.js"></script>
+    <style>
+        .services-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9em;
+        }
+
+        .services-table th,
+        .services-table td {
+            text-align: left;
+            padding: 8px;
+            border-bottom: 1px solid #444;
+        }
+
+        .services-table th {
+            background-color: #333;
+            color: #fff;
+            position: sticky;
+            top: 0;
+        }
+
+        .services-table tr:hover {
+            background-color: #2a2a2a;
+        }
+
+        .services-table select {
+            width: 100%;
+            background: #1a1a1a;
+            color: #ddd;
+            border: 1px solid #555;
+            padding: 4px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Services Windows 8 <span style="font-size:12px; color:#666;">v3.0 VN</span></h1>
+        <div>
+            <textarea id="ResultXml" style="display:none"></textarea>
+            <div id="generated" style="display:none"><a id="DownloadLink">Download</a></div>
+            <button class="btn-save" onclick="update(); document.getElementById('DownloadLink').click();">💾 Tải xuống
+                .BAT</button>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <nav class="sidebar">
+            <div class="menu-item" onclick="window.location.href='winxp.html'">💿 Windows XP</div>
+            <div class="menu-item" onclick="window.location.href='winvista.html'">💿 Windows Vista</div>
+            <div class="menu-item" onclick="window.location.href='win7.html'">💿 Windows 7</div>
+            <div class="menu-item" onclick="window.location.href='win8.html'">💿 Windows 8</div>
+            <div class="menu-item" onclick="window.location.href='win81.html'">💿 Windows 8.1</div>
+            <div class="menu-item" onclick="window.location.href='win10.html'">💿 Windows 10/11</div>
+            <div style="border-top:1px solid #333; margin:10px 0;"></div>
+            <div class="menu-item" onclick="window.location.href='keys.html'">🔑 Keys</div>
+            <div class="menu-item" onclick="window.location.href='features7.html'">🔧 Features 7</div>
+            <div class="menu-item" onclick="window.location.href='features8.html'">🔧 Features 8</div>
+            <div class="menu-item" onclick="window.location.href='features10.html'">🔧 Features 10</div>
+            <div class="menu-item" onclick="window.location.href='power7.html'">⚡ Power Plans</div>
+            <div class="menu-item" onclick="window.location.href='win7services.html'">🛠️ Services 7</div>
+            <div class="menu-item active" onclick="window.location.href='win8services.html'">🛠️ Services 8</div>
+            <div class="menu-item" onclick="window.location.href='win10services.html'">🛠️ Services 10</div>
+        </nav>
+
+        <main class="content">
+            <div class="section active">
+                <h2>🛠️ Cấu hình Dịch vụ Windows 8</h2>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Vị trí (Location)</label>
+                        <input type="text" id="Location">
+                    </div>
+                    <div class="form-group">
+                        <label>Ghi chú (Notes)</label>
+                        <textarea id="Comments" rows="1">Enter your comments here...</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Kiến trúc (Architecture)</label>
+                        <select id="Arch">
+                            <option value="32">32-bit (x86)</option>
+                            <option value="64">64-bit (x64)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <hr style="border:0; border-top:1px solid #333; margin:20px 0;">
+
+                <table class="services-table">
+                    <thead>
+                        <tr>
+                            <th>Tên hiển thị (Display Name)</th>
+                            <th>Tên dịch vụ (Service Name)</th>
+                            <th>Cấu hình (Config)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Win8 Services List from win8services.js -->
+                        <tr>
+                            <td>ActiveX Installer</td>
+                            <td>AxInstSV</td>
+                            <td><select id="AxInstSV">
+                                    <option value="auto">Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand" selected>Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Adapter Brightness</td>
+                            <td>SensrSvc</td>
+                            <td><select id="SensrSvc">
+                                    <option value="auto">Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand" selected>Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Application Experience</td>
+                            <td>AeLookupSvc</td>
+                            <td><select id="AeLookupSvc">
+                                    <option value="auto">Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand" selected>Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Application Identity</td>
+                            <td>AppIDSvc</td>
+                            <td><select id="AppIDSvc">
+                                    <option value="auto">Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand" selected>Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Application Information</td>
+                            <td>Appinfo</td>
+                            <td><select id="Appinfo">
+                                    <option value="auto">Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand" selected>Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Application Layer Gateway Service</td>
+                            <td>ALG</td>
+                            <td><select id="ALG">
+                                    <option value="auto">Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand" selected>Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Application Management</td>
+                            <td>AppMgmt</td>
+                            <td><select id="AppMgmt">
+                                    <option value="auto">Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand" selected>Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Background Intelligent Transfer Service</td>
+                            <td>BITS</td>
+                            <td><select id="BITS">
+                                    <option value="auto">Tự động</option>
+                                    <option value="delayed-auto" selected>Tự động (Hoãn)</option>
+                                    <option value="demand">Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Background Tasks Infrastructure Service</td>
+                            <td>BrokerInfrastructure</td>
+                            <td><select id="BrokerInfrastructure">
+                                    <option value="auto" selected>Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand">Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Base Filtering Engine</td>
+                            <td>BFE</td>
+                            <td><select id="BFE">
+                                    <option value="auto" selected>Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand">Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>BitLocker Drive Encryption Service</td>
+                            <td>BDESVC</td>
+                            <td><select id="BDESVC">
+                                    <option value="auto">Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand" selected>Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Block Level Backup Engine Service</td>
+                            <td>wbengine</td>
+                            <td><select id="wbengine">
+                                    <option value="auto">Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand" selected>Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Bluetooth Support Service</td>
+                            <td>bthserv</td>
+                            <td><select id="bthserv">
+                                    <option value="auto">Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand" selected>Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>BranchCache</td>
+                            <td>PeerDistSvc</td>
+                            <td><select id="PeerDistSvc">
+                                    <option value="auto">Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand" selected>Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Certificate Propagation</td>
+                            <td>CertPropSvc</td>
+                            <td><select id="CertPropSvc">
+                                    <option value="auto">Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand" selected>Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>CNG Key Isolation</td>
+                            <td>KeyIso</td>
+                            <td><select id="KeyIso">
+                                    <option value="auto">Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand" selected>Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>COM+ Event System</td>
+                            <td>EventSystem</td>
+                            <td><select id="EventSystem">
+                                    <option value="auto" selected>Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand">Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>COM+ System Application</td>
+                            <td>COMSysApp</td>
+                            <td><select id="COMSysApp">
+                                    <option value="auto">Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand" selected>Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Computer Browser</td>
+                            <td>Browser</td>
+                            <td><select id="Browser">
+                                    <option value="auto">Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand" selected>Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Credential Manager</td>
+                            <td>VaultSvc</td>
+                            <td><select id="VaultSvc">
+                                    <option value="auto">Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand" selected>Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Cryptographic Services</td>
+                            <td>CryptSvc</td>
+                            <td><select id="CryptSvc">
+                                    <option value="auto" selected>Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand">Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>DCOM Server Process Launcher</td>
+                            <td>DcomLaunch</td>
+                            <td><select id="DcomLaunch">
+                                    <option value="auto" selected>Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand">Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Device Association Service</td>
+                            <td>DeviceAssociationService</td>
+                            <td><select id="DeviceAssociationService">
+                                    <option value="auto" selected>Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand">Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Device Install Service</td>
+                            <td>DeviceInstall</td>
+                            <td><select id="DeviceInstall">
+                                    <option value="auto">Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand" selected>Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Device Setup Manager</td>
+                            <td>DsmSvc</td>
+                            <td><select id="DsmSvc">
+                                    <option value="auto">Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand" selected>Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>DHCP Client</td>
+                            <td>Dhcp</td>
+                            <td><select id="Dhcp">
+                                    <option value="auto" selected>Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand">Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Diagnostic Policy Service</td>
+                            <td>DPS</td>
+                            <td><select id="DPS">
+                                    <option value="auto" selected>Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand">Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Diagnostic Service Host</td>
+                            <td>WdiServiceHost</td>
+                            <td><select id="WdiServiceHost">
+                                    <option value="auto">Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand" selected>Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Diagnostic System Host</td>
+                            <td>WdiSystemHost</td>
+                            <td><select id="WdiSystemHost">
+                                    <option value="auto">Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand" selected>Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Distributed Link Tracking Client</td>
+                            <td>TrkWks</td>
+                            <td><select id="TrkWks">
+                                    <option value="auto" selected>Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand">Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Distributed Transaction Coordinator</td>
+                            <td>MSDTC</td>
+                            <td><select id="MSDTC">
+                                    <option value="auto">Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand" selected>Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>DNS Client</td>
+                            <td>Dnscache</td>
+                            <td><select id="Dnscache">
+                                    <option value="auto" selected>Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand">Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Encrypting File System (EFS)</td>
+                            <td>EFS</td>
+                            <td><select id="EFS">
+                                    <option value="auto">Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand" selected>Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Extensible Authentication Protocol</td>
+                            <td>EapHost</td>
+                            <td><select id="EapHost">
+                                    <option value="auto">Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand" selected>Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Family Safety</td>
+                            <td>WPCSvc</td>
+                            <td><select id="WPCSvc">
+                                    <option value="auto">Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand" selected>Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Fax</td>
+                            <td>Fax</td>
+                            <td><select id="Fax">
+                                    <option value="auto">Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand" selected>Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>File History Service</td>
+                            <td>fhsvc</td>
+                            <td><select id="fhsvc">
+                                    <option value="auto">Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand" selected>Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Function Discovery Provider Host</td>
+                            <td>fdPHost</td>
+                            <td><select id="fdPHost">
+                                    <option value="auto">Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand" selected>Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Function Discovery Resource Publication</td>
+                            <td>FDResPub</td>
+                            <td><select id="FDResPub">
+                                    <option value="auto" selected>Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand">Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Group Policy Client</td>
+                            <td>gpsvc</td>
+                            <td><select id="gpsvc">
+                                    <option value="auto" selected>Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand">Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Health Key and Certificate Management</td>
+                            <td>hkmsvc</td>
+                            <td><select id="hkmsvc">
+                                    <option value="auto">Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand" selected>Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>HomeGroup Listener</td>
+                            <td>HomeGroupListener</td>
+                            <td><select id="HomeGroupListener">
+                                    <option value="auto">Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand" selected>Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>HomeGroup Provider</td>
+                            <td>HomeGroupProvider</td>
+                            <td><select id="HomeGroupProvider">
+                                    <option value="auto">Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand" selected>Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Human Interface Device Service</td>
+                            <td>hidserv</td>
+                            <td><select id="hidserv">
+                                    <option value="auto">Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand" selected>Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Hyper-V Data Exchange Service</td>
+                            <td>vmickvpexchange</td>
+                            <td><select id="vmickvpexchange">
+                                    <option value="auto">Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand" selected>Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Hyper-V Guest Shutdown Service</td>
+                            <td>vmicshutdown</td>
+                            <td><select id="vmicshutdown">
+                                    <option value="auto">Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand" selected>Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Hyper-V Heartbeat Service</td>
+                            <td>vmicheartbeat</td>
+                            <td><select id="vmicheartbeat">
+                                    <option value="auto">Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand" selected>Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Hyper-V Remote Desktop Virtualization Service</td>
+                            <td>vmicrdv</td>
+                            <td><select id="vmicrdv">
+                                    <option value="auto">Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand" selected>Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Hyper-V Time Synchronization Service</td>
+                            <td>vmictimesync</td>
+                            <td><select id="vmictimesync">
+                                    <option value="auto">Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand" selected>Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Hyper-V Volume Shadow Copy Requestor</td>
+                            <td>vmicvss</td>
+                            <td><select id="vmicvss">
+                                    <option value="auto">Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand" selected>Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>IKE and AuthIP IPsec Keying Modules</td>
+                            <td>IKEEXT</td>
+                            <td><select id="IKEEXT">
+                                    <option value="auto" selected>Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand">Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Interactive Services Detection</td>
+                            <td>UI0Detect</td>
+                            <td><select id="UI0Detect">
+                                    <option value="auto">Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand" selected>Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Internet Connection Sharing (ICS)</td>
+                            <td>SharedAccess</td>
+                            <td><select id="SharedAccess">
+                                    <option value="auto">Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand" selected>Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>IP Helper</td>
+                            <td>iphlpsvc</td>
+                            <td><select id="iphlpsvc">
+                                    <option value="auto" selected>Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand">Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>IPsec Policy Agent</td>
+                            <td>PolicyAgent</td>
+                            <td><select id="PolicyAgent">
+                                    <option value="auto">Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand" selected>Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>KtmRm for Distributed Transaction Coordinator</td>
+                            <td>KtmRm</td>
+                            <td><select id="KtmRm">
+                                    <option value="auto">Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand" selected>Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Link-Layer Topology Discovery Mapper</td>
+                            <td>lltdsvc</td>
+                            <td><select id="lltdsvc">
+                                    <option value="auto">Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand" selected>Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Local Session Manager</td>
+                            <td>LSM</td>
+                            <td><select id="LSM">
+                                    <option value="auto" selected>Tự động</option>
+                                    <option value="delayed-auto">Tự động (Hoãn)</option>
+                                    <option value="demand">Thủ công</option>
+                                    <option value="disabled">Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Microsoft Account Sign-in Assistant</td>
+                            <td>wlidsvc</td>
+                            <td><select id="wlidsvc">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Microsoft iSCSI Initiator Service</td>
+                            <td>MSiSCSI</td>
+                            <td><select id="MSiSCSI">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Microsoft Software Shadow Copy Provider</td>
+                            <td>swprv</td>
+                            <td><select id="swprv">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Multimedia Class Scheduler</td>
+                            <td>MMCSS</td>
+                            <td><select id="MMCSS">
+                                    <option value="auto" selected>Tự động</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Net.Tcp Port Sharing Service</td>
+                            <td>NetTcpPortSharing</td>
+                            <td><select id="NetTcpPortSharing">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Netlogon</td>
+                            <td>Netlogon</td>
+                            <td><select id="Netlogon">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Network Access Protection Agent</td>
+                            <td>napagent</td>
+                            <td><select id="napagent">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Network Connected Devices Auto-Setup</td>
+                            <td>NcdAutoSetup</td>
+                            <td><select id="NcdAutoSetup">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Network Connections</td>
+                            <td>Netman</td>
+                            <td><select id="Netman">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Network Connectivity Assistant</td>
+                            <td>NcaSvc</td>
+                            <td><select id="NcaSvc">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Network List Service</td>
+                            <td>netprofm</td>
+                            <td><select id="netprofm">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Network Location Awareness</td>
+                            <td>NlaSvc</td>
+                            <td><select id="NlaSvc">
+                                    <option value="auto" selected>Tự động</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Network Store Interface Service</td>
+                            <td>nsi</td>
+                            <td><select id="nsi">
+                                    <option value="auto" selected>Tự động</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Offline Files</td>
+                            <td>CscService</td>
+                            <td><select id="CscService">
+                                    <option value="auto" selected>Tự động</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Optimize drives</td>
+                            <td>defragsvc</td>
+                            <td><select id="defragsvc">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Peer Name Resolution Protocol</td>
+                            <td>PNRPsvc</td>
+                            <td><select id="PNRPsvc">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Peer Networking Grouping</td>
+                            <td>p2psvc</td>
+                            <td><select id="p2psvc">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Peer Networking Identity Manager</td>
+                            <td>p2pimsvc</td>
+                            <td><select id="p2pimsvc">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Performance Logs & Alerts</td>
+                            <td>pla</td>
+                            <td><select id="pla">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Plug and Play</td>
+                            <td>PlugPlay</td>
+                            <td><select id="PlugPlay">
+                                    <option value="auto" selected>Tự động</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>PNRP Machine Name Publication Service</td>
+                            <td>PNRPAutoReg</td>
+                            <td><select id="PNRPAutoReg">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Portable Device Enumerator Service</td>
+                            <td>WPDBusEnum</td>
+                            <td><select id="WPDBusEnum">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Power</td>
+                            <td>Power</td>
+                            <td><select id="Power">
+                                    <option value="auto" selected>Tự động</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Print Spooler</td>
+                            <td>Spooler</td>
+                            <td><select id="Spooler">
+                                    <option value="auto" selected>Tự động</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Printer Extensions and Notifications</td>
+                            <td>PrintNotify</td>
+                            <td><select id="PrintNotify">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Problem Reports and Solutions Control Panel Support</td>
+                            <td>wercplsupport</td>
+                            <td><select id="wercplsupport">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Program Compatibility Assistant Service</td>
+                            <td>PcaSvc</td>
+                            <td><select id="PcaSvc">
+                                    <option value="auto" selected>Tự động</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Quality Windows Audio Video Experience</td>
+                            <td>QWAVE</td>
+                            <td><select id="QWAVE">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Remote Access Auto Connection Manager</td>
+                            <td>RasAuto</td>
+                            <td><select id="RasAuto">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Remote Access Connection Manager</td>
+                            <td>RasMan</td>
+                            <td><select id="RasMan">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Remote Desktop Configuration</td>
+                            <td>SessionEnv</td>
+                            <td><select id="SessionEnv">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Remote Desktop Services</td>
+                            <td>TermService</td>
+                            <td><select id="TermService">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Remote Desktop Services UserMode Port Redirector</td>
+                            <td>UmRdpService</td>
+                            <td><select id="UmRdpService">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Remote Procedure Call (RPC)</td>
+                            <td>RpcSs</td>
+                            <td><select id="RpcSs">
+                                    <option value="auto" selected>Tự động</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Remote Procedure Call (RPC) Locator</td>
+                            <td>RpcLocator</td>
+                            <td><select id="RpcLocator">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Remote Registry</td>
+                            <td>RemoteRegistry</td>
+                            <td><select id="RemoteRegistry">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Routing and Remote Access</td>
+                            <td>RemoteAccess</td>
+                            <td><select id="RemoteAccess">
+                                    <option value="disabled" selected>Vô hiệu hóa</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>RPC Endpoint Mapper</td>
+                            <td>RpcEptMapper</td>
+                            <td><select id="RpcEptMapper">
+                                    <option value="auto" selected>Tự động</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Secondary Logon</td>
+                            <td>seclogon</td>
+                            <td><select id="seclogon">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Secure Socket Tunneling Protocol Service</td>
+                            <td>SstpSvc</td>
+                            <td><select id="SstpSvc">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Security Accounts Manager</td>
+                            <td>SamSs</td>
+                            <td><select id="SamSs">
+                                    <option value="auto" selected>Tự động</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Security Center</td>
+                            <td>wscsvc</td>
+                            <td><select id="wscsvc">
+                                    <option value="delayed-auto" selected>Tự động (Hoãn)</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Server</td>
+                            <td>LanmanServer</td>
+                            <td><select id="LanmanServer">
+                                    <option value="auto" selected>Tự động</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Shell Hardware Detection</td>
+                            <td>ShellHWDetection</td>
+                            <td><select id="ShellHWDetection">
+                                    <option value="auto" selected>Tự động</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Smart Card</td>
+                            <td>SCardSvr</td>
+                            <td><select id="SCardSvr">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Smart Card Removal Policy</td>
+                            <td>SCPolicySvc</td>
+                            <td><select id="SCPolicySvc">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>SNMP Trap</td>
+                            <td>SNMPTRAP</td>
+                            <td><select id="SNMPTRAP">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Software Protection</td>
+                            <td>sppsvc</td>
+                            <td><select id="sppsvc">
+                                    <option value="delayed-auto" selected>Tự động (Hoãn)</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Spot Verifier Device Validation</td>
+                            <td>svsvc</td>
+                            <td><select id="svsvc">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>SSDP Discovery</td>
+                            <td>SSDPSRV</td>
+                            <td><select id="SSDPSRV">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Still Image Acquisition Events</td>
+                            <td>WiaRpc</td>
+                            <td><select id="WiaRpc">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Storage Service</td>
+                            <td>StorSvc</td>
+                            <td><select id="StorSvc">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Superfetch</td>
+                            <td>SysMain</td>
+                            <td><select id="SysMain">
+                                    <option value="auto" selected>Tự động</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>System Event Notification Service</td>
+                            <td>SENS</td>
+                            <td><select id="SENS">
+                                    <option value="auto" selected>Tự động</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>System Events Broker</td>
+                            <td>SystemEventsBroker</td>
+                            <td><select id="SystemEventsBroker">
+                                    <option value="auto" selected>Tự động</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Task Scheduler</td>
+                            <td>Schedule</td>
+                            <td><select id="Schedule">
+                                    <option value="auto" selected>Tự động</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>TCP/IP NetBIOS Helper</td>
+                            <td>lmhosts</td>
+                            <td><select id="lmhosts">
+                                    <option value="auto" selected>Tự động</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Telephony</td>
+                            <td>TapiSrv</td>
+                            <td><select id="TapiSrv">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Themes</td>
+                            <td>Themes</td>
+                            <td><select id="Themes">
+                                    <option value="auto" selected>Tự động</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Thread Ordering Server</td>
+                            <td>THREADORDER</td>
+                            <td><select id="THREADORDER">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Time Broker</td>
+                            <td>TimeBroker</td>
+                            <td><select id="TimeBroker">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Touch Keyboard and Handwriting Panel Service</td>
+                            <td>TabletInputService</td>
+                            <td><select id="TabletInputService">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>UPnP Device Host</td>
+                            <td>upnphost</td>
+                            <td><select id="upnphost">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>User Profile Service</td>
+                            <td>ProfSvc</td>
+                            <td><select id="ProfSvc">
+                                    <option value="auto" selected>Tự động</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Virtual Disk</td>
+                            <td>vds</td>
+                            <td><select id="vds">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Volume Shadow Copy</td>
+                            <td>VSS</td>
+                            <td><select id="VSS">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>WebClient</td>
+                            <td>WebClient</td>
+                            <td><select id="WebClient">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Windows All-User Install Agent</td>
+                            <td>AllUserInstallAgent</td>
+                            <td><select id="AllUserInstallAgent">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Windows Audio</td>
+                            <td>AudioSrv</td>
+                            <td><select id="AudioSrv">
+                                    <option value="auto" selected>Tự động</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Windows Audio Endpoint Builder</td>
+                            <td>AudioEndpointBuilder</td>
+                            <td><select id="AudioEndpointBuilder">
+                                    <option value="auto" selected>Tự động</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Windows Backup</td>
+                            <td>SDRSVC</td>
+                            <td><select id="SDRSVC">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Windows Biometric Service</td>
+                            <td>WbioSrvc</td>
+                            <td><select id="WbioSrvc">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Windows Color System</td>
+                            <td>WcsPlugInService</td>
+                            <td><select id="WcsPlugInService">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Windows Connect Now</td>
+                            <td>wcncsvc</td>
+                            <td><select id="wcncsvc">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Windows Connection Manager</td>
+                            <td>Wcmsvc</td>
+                            <td><select id="Wcmsvc">
+                                    <option value="auto" selected>Tự động</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Windows Defender</td>
+                            <td>WinDefend</td>
+                            <td><select id="WinDefend">
+                                    <option value="auto" selected>Tự động</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Windows Driver Foundation</td>
+                            <td>wudfsvc</td>
+                            <td><select id="wudfsvc">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Windows Error Reporting Service</td>
+                            <td>WerSvc</td>
+                            <td><select id="WerSvc">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Windows Event Collector</td>
+                            <td>Wecsvc</td>
+                            <td><select id="Wecsvc">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Windows Event Log</td>
+                            <td>EventLog</td>
+                            <td><select id="EventLog">
+                                    <option value="auto" selected>Tự động</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Windows Firewall</td>
+                            <td>MpsSvc</td>
+                            <td><select id="MpsSvc">
+                                    <option value="auto" selected>Tự động</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Windows Font Cache Service</td>
+                            <td>FontCache</td>
+                            <td><select id="FontCache">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Windows Image Acquisition (WIA)</td>
+                            <td>StiSvc</td>
+                            <td><select id="StiSvc">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Windows Installer</td>
+                            <td>msiserver</td>
+                            <td><select id="msiserver">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Windows Management Instrumentation</td>
+                            <td>Winmgmt</td>
+                            <td><select id="Winmgmt">
+                                    <option value="auto" selected>Tự động</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Windows Modules Installer</td>
+                            <td>TrustedInstaller</td>
+                            <td><select id="TrustedInstaller">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Windows Remote Management (WS-Management)</td>
+                            <td>WinRM</td>
+                            <td><select id="WinRM">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Windows Search</td>
+                            <td>WSearch</td>
+                            <td><select id="WSearch">
+                                    <option value="delayed-auto" selected>Tự động (Hoãn)</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Windows Store Service</td>
+                            <td>WSService</td>
+                            <td><select id="WSService">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Windows Time</td>
+                            <td>W32Time</td>
+                            <td><select id="W32Time">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Windows Update</td>
+                            <td>wuauserv</td>
+                            <td><select id="wuauserv">
+                                    <option value="delayed-auto" selected>Tự động (Hoãn)</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>WinHTTP Web Proxy Auto-Discovery Service</td>
+                            <td>WinHttpAutoProxySvc</td>
+                            <td><select id="WinHttpAutoProxySvc">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Wired AutoConfig</td>
+                            <td>dot3svc</td>
+                            <td><select id="dot3svc">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>WLAN AutoConfig</td>
+                            <td>Wlansvc</td>
+                            <td><select id="Wlansvc">
+                                    <option value="auto" selected>Tự động</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>WMI Performance Adapter</td>
+                            <td>wmiApSrv</td>
+                            <td><select id="wmiApSrv">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Workstation</td>
+                            <td>LanmanWorkstation</td>
+                            <td><select id="LanmanWorkstation">
+                                    <option value="auto" selected>Tự động</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>WWAN AutoConfig</td>
+                            <td>WwanSvc</td>
+                            <td><select id="WwanSvc">
+                                    <option value="demand" selected>Thủ công</option>
+                                </select></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

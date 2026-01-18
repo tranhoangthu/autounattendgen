@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Power Plan Windows 10/11</title>
+    <link rel="stylesheet" href="styles/bruh.css">
+    <script src="scripts/jquery.min.js"></script>
+    <script src="scripts/common.js"></script>
+    <script src="../Original_Website_Do_not_delete(used for copy feature)/scripts/power10.js"></script>
+    <style>
+        .power-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .power-section h3 {
+            border-bottom: 1px solid #444;
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+            color: #4CAF50;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Power Plan 10/11 <span style="font-size:12px; color:#666;">v3.0 VN</span></h1>
+        <div>
+            <textarea id="ResultXml" style="display:none"></textarea>
+            <div id="generated" style="display:none"><a id="DownloadLink">Download</a></div>
+            <button class="btn-save" onclick="update(); document.getElementById('DownloadLink').click();">💾 Tải xuống
+                .BAT</button>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <nav class="sidebar">
+            <div class="menu-item" onclick="window.location.href='winxp.html'">💿 Windows XP</div>
+            <div class="menu-item" onclick="window.location.href='winvista.html'">💿 Windows Vista</div>
+            <div class="menu-item" onclick="window.location.href='win7.html'">💿 Windows 7</div>
+            <div class="menu-item" onclick="window.location.href='win8.html'">💿 Windows 8</div>
+            <div class="menu-item" onclick="window.location.href='win81.html'">💿 Windows 8.1</div>
+            <div class="menu-item" onclick="window.location.href='win10.html'">💿 Windows 10/11</div>
+            <div style="border-top:1px solid #333; margin:10px 0;"></div>
+            <div class="menu-item" onclick="window.location.href='keys.html'">🔑 Keys</div>
+            <div class="menu-item" onclick="window.location.href='features7.html'">🔧 Features</div>
+            <div class="menu-item" onclick="window.location.href='power7.html'">⚡ Power Plans 7</div>
+            <div class="menu-item" onclick="window.location.href='power8.html'">⚡ Power Plans 8</div>
+            <div class="menu-item active" onclick="window.location.href='power10.html'">⚡ Power Plans 10</div>
+            <div class="menu-item" onclick="window.location.href='win7services.html'">🛠️ Services</div>
+        </nav>
+
+        <main class="content">
+            <div class="section active">
+                <h2>⚙️ Cấu hình chung</h2>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Vị trí (Location)</label>
+                        <input type="text" id="Location">
+                    </div>
+                    <div class="form-group">
+                        <label>Ghi chú (Notes)</label>
+                        <textarea id="Comments" rows="1">Enter your comments here...</textarea>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Chọn gói nguồn (Power Plan)</label>
+                        <select id="Selectpowerplan">
+                            <option value="381b4222-f694-41f0-9685-ff5bb260df2e">Cân bằng (Balanced)</option>
+                            <option value="8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c">Hiệu năng cao (High performance)
+                            </option>
+                            <option value="a1841308-3541-4fab-bc81-f71556f20b4a">Tiết kiệm điện (Power Saver)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Tắt ngủ đông (Disable Hibernate)</label>
+                        <select id="DisableHibernate">
+                            <option value="off">Có (Yes)</option>
+                            <option value="on">Không (No)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <hr style="border:0; border-top:1px solid #333; margin:20px 0;">
+
+                <div class="power-grid">
+                    <!-- AC Power Section -->
+                    <div class="power-section">
+                        <h3>🔌 Cắm sạc (AC)</h3>
+
+                        <div class="form-group">
+                            <label>Hỏi mật khẩu khi thức tỉnh</label>
+                            <select id="RequireapasswordonwakeupAC">
+                                <option value="1">Có</option>
+                                <option value="0" selected>Không</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Tắt ổ cứng sau (phút)</label>
+                            <select id="TurnoffharddiskAC">
+                                <option value="0">Không bao giờ</option>
+                                <option value="1200">20 phút</option>
+                                <option value="3600">1 giờ</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Tần số Timer JavaScript</label>
+                            <select id="JavaScriptTimerFrequencyAC">
+                                <option value="0">Tiết kiệm tối đa</option>
+                                <option value="1" selected>Hiệu năng tối đa</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Slide show hình nền</label>
+                            <select id="SlideshowAC">
+                                <option value="0">Có sẵn</option>
+                                <option value="1">Tạm dừng</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Chế độ tiết kiệm Wifi</label>
+                            <select id="PowerSavingModeAC">
+                                <option value="0">Hiệu năng tối đa</option>
+                                <option value="2">Tiết kiệm trung bình</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Ngủ sau (Sleep after)</label>
+                            <select id="SleepafterAC">
+                                <option value="0">Không bao giờ</option>
+                                <option value="1800">30 phút</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Cho phép ngủ lai (Hybrid Sleep)</label>
+                            <select id="hybridsleepAC">
+                                <option value="1">Bật</option>
+                                <option value="0" selected>Tắt</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Ngủ đông sau (Hibernate after)</label>
+                            <select id="HibernateafterAC">
+                                <option value="0">Không bao giờ</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Cho phép hẹn giờ thức tỉnh</label>
+                            <select id="AllowwaketimersAC">
+                                <option value="1">Có</option>
+                                <option value="0">Không</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Tạm ngắt USB (USB Suspend)</label>
+                            <select id="USBselectivesuspendsettingAC">
+                                <option value="1">Bật</option>
+                                <option value="0">Tắt</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Hành động gập nắp (Lid Close)</label>
+                            <select id="LidcloseactionAC">
+                                <option value="0">Không làm gì</option>
+                                <option value="1" selected>Ngủ</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Nút nguồn (Power Button)</label>
+                            <select id="PowerbuttonactionAC">
+                                <option value="3">Tắt máy (Shutdown)</option>
+                                <option value="1" selected>Ngủ</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Quản lý nguồn PCI Express</label>
+                            <select id="LinkStatePowerAC">
+                                <option value="0">Tắt</option>
+                                <option value="1">Tiết kiệm vừa</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Trạng thái CPU tối thiểu (%)</label>
+                            <input type="text" id="MinimumprocessorstateAC" value="5">
+                        </div>
+                        <div class="form-group">
+                            <label>Trạng thái CPU tối đa (%)</label>
+                            <input type="text" id="MaximumprocessorstateAC" value="100">
+                        </div>
+                        <div class="form-group">
+                            <label>Chính sách làm mát</label>
+                            <select id="SystemcoolingpolicyAC">
+                                <option value="1">Chủ động (Active)</option>
+                                <option value="0">Thụ động (Passive)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Kích hoạt độ sáng tự động</label>
+                            <select id="AdaptiveBrightnessAC">
+                                <option value="1">Có</option>
+                                <option value="0">Không</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Làm mờ màn hình sau</label>
+                            <select id="DimdisplayafterAC">
+                                <option value="0">Không bao giờ</option>
+                                <option value="300">5 phút</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Tắt màn hình sau</label>
+                            <select id="TurnoffdisplayafterAC">
+                                <option value="0">Không bao giờ</option>
+                                <option value="600">10 phút</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Độ sáng màn hình (%)</label>
+                            <input type="text" id="DisplaybrightnessAC" value="100">
+                        </div>
+                        <div class="form-group">
+                            <label>Khi chia sẻ media</label>
+                            <select id="WhensharingmediaAC">
+                                <option value="2">Vào chế độ Away</option>
+                                <option value="1">Không ngủ</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- DC Power Section -->
+                    <div class="power-section">
+                        <h3>🔋 Dùng pin (Battery)</h3>
+
+                        <div class="form-group">
+                            <label>Hỏi mật khẩu khi thức tỉnh</label>
+                            <select id="RequireapasswordonwakeupDC">
+                                <option value="1">Có</option>
+                                <option value="0" selected>Không</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Tắt ổ cứng sau (phút)</label>
+                            <select id="TurnoffharddiskDC">
+                                <option value="300">5 phút</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Tần số Timer JavaScript</label>
+                            <select id="JavaScriptTimerFrequencyDC">
+                                <option value="0">Tiết kiệm tối đa</option>
+                                <option value="1" selected>Hiệu năng tối đa</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Slide show hình nền</label>
+                            <select id="SlideshowDC">
+                                <option value="1">Tạm dừng</option>
+                                <option value="0">Có sẵn</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Chế độ tiết kiệm Wifi</label>
+                            <select id="PowerSavingModeDC">
+                                <option value="2">Tiết kiệm trung bình</option>
+                                <option value="3">Tiết kiệm tối đa</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Ngủ sau (Sleep after)</label>
+                            <select id="SleepafterDC">
+                                <option value="900">15 phút</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Cho phép ngủ lai (Hybrid Sleep)</label>
+                            <select id="hybridsleepDC">
+                                <option value="0">Tắt</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Ngủ đông sau (Hibernate after)</label>
+                            <select id="HibernateafterDC">
+                                <option value="0">Không bao giờ</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Cho phép hẹn giờ thức tỉnh</label>
+                            <select id="AllowwaketimersDC">
+                                <option value="0">Không</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Tạm ngắt USB (USB Suspend)</label>
+                            <select id="USBselectivesuspendsettingDC">
+                                <option value="1">Bật</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Hành động gập nắp (Lid Close)</label>
+                            <select id="LidcloseactionDC">
+                                <option value="1">Ngủ</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Nút nguồn (Power Button)</label>
+                            <select id="PowerbuttonactionDC">
+                                <option value="1">Ngủ</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Quản lý nguồn PCI Express</label>
+                            <select id="LinkStatePowerDC">
+                                <option value="2">Tiết kiệm tối đa</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Trạng thái CPU tối thiểu (%)</label>
+                            <input type="text" id="MinimumprocessorstateDC" value="5">
+                        </div>
+                        <div class="form-group">
+                            <label>Trạng thái CPU tối đa (%)</label>
+                            <input type="text" id="MaximumprocessorstateDC" value="100">
+                        </div>
+                        <div class="form-group">
+                            <label>Chính sách làm mát</label>
+                            <select id="SystemcoolingpolicyDC">
+                                <option value="0">Thụ động (Passive)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Kích hoạt độ sáng tự động</label>
+                            <select id="AdaptiveBrightnessDC">
+                                <option value="1">Có</option>
+                                <option value="0">Không</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Làm mờ màn hình sau</label>
+                            <select id="DimdisplayafterDC">
+                                <option value="120">2 phút</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Tắt màn hình sau</label>
+                            <select id="TurnoffdisplayafterDC">
+                                <option value="300">5 phút</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Độ sáng màn hình (%)</label>
+                            <input type="text" id="DisplaybrightnessDC" value="50">
+                        </div>
+                        <div class="form-group">
+                            <label>Khi chia sẻ media</label>
+                            <select id="WhensharingmediaDC">
+                                <option value="2">Vào chế độ Away</option>
+                                <option value="1">Không ngủ</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shared/Full Width Settings -->
+                <hr style="border:0; border-top:1px solid #333; margin:20px 0;">
+                <h3>🔋 Cài đặt pin nâng cao</h3>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Hành động pin nguy kịch</label>
+                        <select id="CriticalbatteryactionDC">
+                            <option value="3">Tắt máy</option>
+                            <option value="2">Ngủ đông</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Mức pin nguy kịch (%)</label>
+                        <input type="text" id="CriticalbatterylevelDC" value="5">
+                    </div>
+                    <div class="form-group">
+                        <label>Hành động pin yếu</label>
+                        <select id="LowbatteryactionDC">
+                            <option value="0">Không làm gì</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Mức pin yếu (%)</label>
+                        <input type="text" id="LowbatterylevelDC" value="10">
+                    </div>
+                    <div class="form-group">
+                        <label>Thông báo pin yếu</label>
+                        <select id="LowbatterynotificationDC">
+                            <option value="1">Bật</option>
+                            <option value="0">Tắt</option>
+                        </select>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+</body>
+
+</html>

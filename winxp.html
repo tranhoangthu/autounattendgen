@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tạo File Tự Động Windows XP</title>
+    <link rel="stylesheet" href="styles/bruh.css">
+    <script src="scripts/jquery.min.js"></script>
+    <script src="scripts/common.js"></script>
+    <script src="scripts/lists.js"></script>
+    <script src="../Original_Website_Do_not_delete(used for copy feature)/scripts/winxp.js"></script>
+    <style>
+        #ResultXml {
+            display: block !important;
+            width: 100%;
+            height: 350px;
+            background: #0d0d0d;
+            color: #0f0;
+            font-family: 'Consolas', monospace;
+            padding: 15px;
+            border: 1px solid #333;
+            border-radius: 4px;
+            margin-top: 15px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Windows XP Generator <span style="font-size:12px; color:#666;">v3.0 VN</span></h1>
+        <div>
+            <div id="generated" style="display:none"><a id="DownloadLink">Download</a></div>
+            <button class="btn-save" onclick="update(); document.getElementById('DownloadLink').click();">💾 Tải xuống
+                Winnt.sif</button>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <main class="content">
+            <div style="margin-bottom: 20px; border-bottom: 1px solid #333; display: flex; gap: 10px; flex-wrap: wrap;">
+                <button class="btn-save" style="background:transparent; border:1px solid #555;"
+                    onclick="showTab('tab-general')">⚙️ Chung</button>
+                <button class="btn-save" style="background:transparent; border:1px solid #555;"
+                    onclick="showTab('tab-data')">💾 Data</button>
+                <button class="btn-save" style="background:transparent; border:1px solid #555;"
+                    onclick="showTab('tab-user')">👤 Tài khoản</button>
+                <button class="btn-save" style="background:transparent; border:1px solid #555;"
+                    onclick="showTab('tab-regional')">🌍 Khu vực</button>
+            </div>
+
+            <div id="tab-general" class="section active">
+                <h2>⚙️ Cấu hình chung</h2>
+                <div class="grid-2">
+                    <div class="form-group"><label>Vị trí</label><input type="text" id="Location"></div>
+                    <div class="form-group"><label>Ghi chú</label><textarea id="Comments"
+                            rows="1">Windows XP Unattend</textarea></div>
+                </div>
+                <div class="form-group">
+                    <label>Product Key (Windows XP Pro)</label>
+                    <input type="text" id="ProductKey" value="FCKGW-RHQQ2-YXRKT-8TG6W-2B7Q8" maxlength="29"
+                        style="width:100%;">
+                </div>
+            </div>
+
+            <div id="tab-data" class="section">
+                <h2>💾 Cấu hình Data</h2>
+                <div class="grid-2">
+                    <div class="form-group"><label>Auto Partition</label><select id="AutoPartition">
+                            <option value="1" selected>Có</option>
+                            <option value="0">Không</option>
+                        </select></div>
+                    <div class="form-group"><label>Unattended Install</label><select id="UnattendedInstall">
+                            <option value="Yes" selected>Yes</option>
+                            <option value="No">No</option>
+                        </select></div>
+                    <div class="form-group"><label>Unattend Mode</label><select id="UnattendMode">
+                            <option value="DefaultHide">DefaultHide</option>
+                            <option value="FullUnattended" selected>FullUnattended</option>
+                        </select></div>
+                    <div class="form-group"><label>OEM Skip Eula</label><select id="OemSkipEula">
+                            <option value="Yes" selected>Yes</option>
+                            <option value="No">No</option>
+                        </select></div>
+                    <div class="form-group"><label>FileSystem</label><select id="FileSystem">
+                            <option value="NTFS" selected>NTFS</option>
+                            <option value="FAT32">FAT32</option>
+                        </select></div>
+                    <div class="form-group"><label>Target Path</label><input type="text" id="TargetPath"
+                            value="\Windows"></div>
+                </div>
+            </div>
+
+            <div id="tab-user" class="section">
+                <h2>👤 Tài khoản</h2>
+                <div class="grid-2">
+                    <div class="form-group"><label>Full Name</label><input type="text" id="FullName"
+                            value="Administrator"></div>
+                    <div class="form-group"><label>Organization</label><input type="text" id="OrgName" value="Home">
+                    </div>
+                    <div class="form-group"><label>Computer Name</label><input type="text" id="ComputerName"
+                            value="WINXP-PC"></div>
+                    <div class="form-group"><label>Admin Password</label><input type="password" id="AdminPassword">
+                    </div>
+                    <div class="form-group"><label>Auto Logon</label><select id="AutoLogon">
+                            <option value="Yes">Có</option>
+                            <option value="No" selected>Không</option>
+                        </select></div>
+                    <div class="form-group"><label>Auto Logon Count</label><input type="number" id="AutoLogonCount"
+                            value="1"></div>
+                </div>
+            </div>
+
+            <div id="tab-regional" class="section">
+                <h2>🌍 Khu vực</h2>
+                <div class="grid-2">
+                    <div class="form-group"><label>Time Zone</label><select id="TimeZone">
+                            <option value="85" selected>(UTC+07:00) Hanoi</option>
+                            <option value="20">(UTC-08:00) Pacific</option>
+                        </select></div>
+                </div>
+            </div>
+
+            <!-- Hidden fields for script compatibility -->
+            <input type="hidden" id="MsDosInitiated" value="0">
+            <input type="hidden" id="AutomaticUpdates" value="Yes">
+            <input type="hidden" id="OemPreinstall" value="No">
+            <input type="hidden" id="AutoActivate" value="No">
+            <input type="hidden" id="WaitForReboot" value="No">
+            <input type="hidden" id="NoWaitAfterTextMode" value="1">
+            <input type="hidden" id="NoWaitAfterGUIMode" value="1">
+            <input type="hidden" id="Repartition" value="No">
+
+            <h2 style="margin-top:30px;">📄 Winnt.sif Preview</h2>
+            <textarea readonly id="ResultXml"></textarea>
+
+            <footer style="text-align:center; margin-top:40px; padding:20px; border-top:1px solid #333; color:#666;">
+                <p>Modify & Prompt with <strong>Trần Hoàng Thứ</strong> | Code on <strong>Antigravity</strong></p>
+            </footer>
+        </main>
+    </div>
+</body>
+
+</html>

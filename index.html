@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang Chủ - Autounattend Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1a1a1a;
+            color: #e0e0e0;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* Black Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1e1e1e;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #444;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 260px;
+            background: #252526;
+            /* Dark sidebar */
+            border-right: 1px solid #333;
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+        }
+
+        .sidebar-header {
+            height: 60px;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            border-bottom: 1px solid #333;
+            background: #1e1e1e;
+        }
+
+        .sidebar-header h1 {
+            font-size: 1.1rem;
+            color: #fff;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .sidebar-menu {
+            flex: 1;
+            overflow-y: auto;
+            padding: 10px 0;
+        }
+
+        /* Menu Items */
+        .menu-group {
+            margin-bottom: 5px;
+        }
+
+        .menu-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 20px;
+            cursor: pointer;
+            color: #ccc;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+            user-select: none;
+        }
+
+        .menu-toggle:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .menu-toggle.active {
+            color: #0078d4;
+        }
+
+        .menu-toggle .icon {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .arrow {
+            font-size: 0.8rem;
+            transition: transform 0.3s;
+        }
+
+        .menu-toggle.active .arrow {
+            transform: rotate(180deg);
+        }
+
+        /* Submenu */
+        .submenu {
+            display: none;
+            background: #1e1e1e;
+            padding: 5px 0;
+        }
+
+        .submenu.open {
+            display: block;
+        }
+
+        .submenu-item {
+            display: flex;
+            align-items: center;
+            padding: 8px 20px 8px 50px;
+            font-size: 0.9rem;
+            color: #999;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .submenu-item:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .submenu-item.active {
+            color: #0078d4;
+            background: rgba(0, 120, 212, 0.1);
+        }
+
+        .submenu-item.active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: #0078d4;
+        }
+
+        /* Home Link Special Style */
+        .home-link {
+            padding-left: 20px;
+        }
+
+        /* Content Area */
+        .content-frame {
+            position: fixed;
+            left: 260px;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            background: #1e1e1e;
+            /* No border as requested */
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Footer in sidebar */
+        .sidebar-footer {
+            padding: 15px;
+            border-top: 1px solid #333;
+            font-size: 0.75rem;
+            color: #555;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Dark Sidebar with Accordion -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h1>🛠️ XML Generator</h1>
+        </div>
+
+        <div class="sidebar-menu">
+            <!-- Home -->
+            <div class="menu-group">
+                <div class="menu-toggle home-link active" onclick="loadContent('home')">
+                    <span class="icon">🏠</span>
+                    <span>Trang chủ</span>
+                </div>
+            </div>
+
+            <!-- Windows Client -->
+            <div class="menu-group">
+                <div class="menu-toggle" onclick="toggleMenu('menu-win')">
+                    <div style="display:flex; align-items:center;">
+                        <span class="icon">💿</span>
+                        <span>Windows Client</span>
+                    </div>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="submenu" id="menu-win">
+                    <a class="submenu-item" onclick="loadPage('win10.html', this)">Windows 10/11</a>
+                    <a class="submenu-item" onclick="loadPage('win81.html', this)">Windows 8.1</a>
+                    <a class="submenu-item" onclick="loadPage('win8.html', this)">Windows 8</a>
+                    <a class="submenu-item" onclick="loadPage('win7.html', this)">Windows 7</a>
+                    <a class="submenu-item" onclick="loadPage('winvista.html', this)">Windows Vista</a>
+                    <a class="submenu-item" onclick="loadPage('winxp.html', this)">Windows XP</a>
+                </div>
+            </div>
+
+            <!-- Windows Server -->
+            <div class="menu-group">
+                <div class="menu-toggle" onclick="toggleMenu('menu-server')">
+                    <div style="display:flex; align-items:center;">
+                        <span class="icon">🖥️</span>
+                        <span>Windows Server</span>
+                    </div>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="submenu" id="menu-server">
+                    <a class="submenu-item" onclick="loadPage('server2019.html', this)">Server 2019/2022</a>
+                    <a class="submenu-item" onclick="loadPage('server2016.html', this)">Server 2016</a>
+                    <a class="submenu-item" onclick="loadPage('server2012.html', this)">Server 2012/R2</a>
+                    <a class="submenu-item" onclick="loadPage('server2008.html', this)">Server 2008/R2</a>
+                </div>
+            </div>
+
+            <!-- Office -->
+            <div class="menu-group">
+                <div class="menu-toggle" onclick="toggleMenu('menu-office')">
+                    <div style="display:flex; align-items:center;">
+                        <span class="icon">📝</span>
+                        <span>Microsoft Office</span>
+                    </div>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="submenu" id="menu-office">
+                    <a class="submenu-item" onclick="loadPage('project.html', this)">Project Professional</a>
+                    <a class="submenu-item" onclick="loadPage('visio.html', this)">Visio Professional</a>
+                    <a class="submenu-item" onclick="loadPage('office365.html', this)">Office 365</a>
+                    <a class="submenu-item" onclick="loadPage('office2024.html', this)">Office 2024 (Preview)</a>
+                    <a class="submenu-item" onclick="loadPage('office2021.html', this)">Office 2021</a>
+                    <a class="submenu-item" onclick="loadPage('office2019.html', this)">Office 2019</a>
+                    <a class="submenu-item" onclick="loadPage('office2016.html', this)">Office 2016</a>
+                    <a class="submenu-item" onclick="loadPage('office2013.html', this)">Office 2013</a>
+                    <a class="submenu-item" onclick="loadPage('office2010.html', this)">Office 2010</a>
+                </div>
+            </div>
+
+            <!-- Tools -->
+            <div class="menu-group">
+                <div class="menu-toggle" onclick="toggleMenu('menu-tools')">
+                    <div style="display:flex; align-items:center;">
+                        <span class="icon">⚡</span>
+                        <span>Công cụ mở rộng</span>
+                    </div>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="submenu" id="menu-tools">
+                    <a class="submenu-item" onclick="loadPage('activation.html', this)">📚 Hướng dẫn Kích hoạt</a>
+                    <a class="submenu-item" onclick="loadPage('keys.html', this)">CD Keys</a>
+                    <a class="submenu-item" onclick="loadPage('features10.html', this)">Features Manager</a>
+                    <a class="submenu-item" onclick="loadPage('win10services.html', this)">Services Optimizer</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="sidebar-footer">
+            Modify with <strong>Trần Hoàng Thứ</strong><br>
+            Code on <strong>Antigravity</strong>
+        </div>
+    </nav>
+
+    <div class="content-frame">
+        <iframe id="contentFrame" name="contentFrame"></iframe>
+    </div>
+
+    <script>
+        function toggleMenu(id) {
+            // Toggle dropdown
+            const submenu = document.getElementById(id);
+            submenu.classList.toggle('open');
+
+            // Rotate arrow
+            const toggle = submenu.previousElementSibling;
+            toggle.classList.toggle('active');
+        }
+
+        function loadPage(url, element) {
+            // Load iframe (Clear srcdoc first!)
+            const frame = document.getElementById('contentFrame');
+            frame.removeAttribute('srcdoc');
+            frame.src = url;
+
+            // Reset active states
+            document.querySelectorAll('.submenu-item').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.home-link').forEach(el => el.classList.remove('active'));
+
+            // Set active
+            if (element) element.classList.add('active');
+        }
+
+        function loadContent(type) {
+            if (type === 'home') {
+                const welcomeHTML = `<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><style>body{margin:0;padding:0;font-family:'Segoe UI',sans-serif;background:#1a1a1a;color:#e0e0e0;display:flex;align-items:center;justify-content:center;height:100vh;text-align:center}.box{max-width:600px;padding:20px}h1{color:#0078d4;margin-bottom:10px}p{color:#888}</style></head><body><div class="box"><div style="font-size:4rem;margin-bottom:20px">👋</div><h1>Chào mừng trở lại!</h1><p>Vui lòng chọn chức năng từ menu bên trái để bắt đầu.</p></div></body></html>`;
+
+                document.getElementById('contentFrame').srcdoc = welcomeHTML;
+
+                // Reset active states
+                document.querySelectorAll('.submenu-item').forEach(el => el.classList.remove('active'));
+                document.querySelector('.home-link').classList.add('active');
+            }
+        }
+
+        // Init
+        window.onload = function () {
+            loadContent('home');
+            // Auto open Windows menu as example
+            toggleMenu('menu-win');
+        };
+    </script>
+</body>
+
+</html>

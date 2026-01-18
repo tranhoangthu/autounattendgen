@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tạo File Config Office 365</title>
+    <link rel="stylesheet" href="styles/bruh.css">
+    <script src="scripts/jquery.min.js"></script>
+    <script src="scripts/common.js"></script>
+    <script src="scripts/lists.js"></script>
+    <script src="scripts/office365.js"></script>
+    <style>
+        #ResultXml {
+            display: block !important;
+            width: 100%;
+            height: 350px;
+            background: #0d0d0d;
+            color: #0f0;
+            font-family: 'Consolas', monospace;
+            padding: 15px;
+            border: 1px solid #333;
+            border-radius: 4px;
+            margin-top: 15px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Office 365 Generator <span style="font-size:12px; color:#666;">v3.0 VN</span></h1>
+        <div>
+            <div id="generated" style="display:none"><a id="DownloadLink">Download</a></div>
+            <button class="btn-save" onclick="update(); document.getElementById('DownloadLink').click();">💾 Tải xuống
+                XML</button>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <main class="content">
+            <div style="margin-bottom: 20px; border-bottom: 1px solid #333; display: flex; gap: 10px; flex-wrap: wrap;">
+                <button class="btn-save" style="background:transparent; border:1px solid #555;"
+                    onclick="showTab('tab-general')">⚙️ Chung</button>
+                <button class="btn-save" style="background:transparent; border:1px solid #555;"
+                    onclick="showTab('tab-features')">📦 Tính năng</button>
+            </div>
+
+            <div id="tab-general" class="section active">
+                <h2>⚙️ Cấu hình chung</h2>
+                <div class="grid-2">
+                    <div class="form-group"><label>Kiến trúc</label><select id="Architecture">
+                            <option value="64">64-bit</option>
+                            <option value="32">32-bit</option>
+                        </select></div>
+                    <div class="form-group"><label>Kênh</label><select id="Channel">
+                            <option value="Current">Current</option>
+                            <option value="Monthly">Monthly Enterprise</option>
+                            <option value="SemiAnnual">Semi-Annual</option>
+                        </select></div>
+                    <div class="form-group"><label>Phiên bản</label><select id="Edition">
+                            <option value="O365ProPlusRetail">365 ProPlus Retail</option>
+                            <option value="O365BusinessRetail">365 Business Retail</option>
+                        </select></div>
+                    <div class="form-group"><label>Ngôn ngữ</label><select id="Language">
+                            <option value="vi-vn">Tiếng Việt</option>
+                            <option value="en-us">English US</option>
+                        </select></div>
+                </div>
+                <div class="grid-2">
+                    <div class="form-group"><label>Auto Activate</label><select id="AutoActivate">
+                            <option value="1">Có</option>
+                            <option value="0">Không</option>
+                        </select></div>
+                    <div class="form-group"><label>Accept EULA</label><select id="AcceptEULA">
+                            <option value="TRUE">Có</option>
+                            <option value="FALSE">Không</option>
+                        </select></div>
+                    <div class="form-group"><label>Hiển thị</label><select id="Display">
+                            <option value="None">Ẩn</option>
+                            <option value="Full">Full</option>
+                        </select></div>
+                    <div class="form-group"><label>Updates</label><select id="EnableUpdates">
+                            <option value="TRUE">Bật</option>
+                            <option value="FALSE">Tắt</option>
+                        </select></div>
+                </div>
+            </div>
+
+            <div id="tab-features" class="section">
+                <h2>📦 Tính năng</h2>
+                <div class="grid-2">
+                    <div class="form-group"><label>Access</label><select id="ExcludeAccess">
+                            <option value="false">Cài</option>
+                            <option value="true">Không</option>
+                        </select></div>
+                    <div class="form-group"><label>Excel</label><select id="ExcludeExcel">
+                            <option value="false">Cài</option>
+                            <option value="true">Không</option>
+                        </select></div>
+                    <div class="form-group"><label>Word</label><select id="ExcludeWord">
+                            <option value="false">Cài</option>
+                            <option value="true">Không</option>
+                        </select></div>
+                    <div class="form-group"><label>PowerPoint</label><select id="ExcludePowerPoint">
+                            <option value="false">Cài</option>
+                            <option value="true">Không</option>
+                        </select></div>
+                    <div class="form-group"><label>Outlook</label><select id="ExcludeOutlook">
+                            <option value="false">Cài</option>
+                            <option value="true">Không</option>
+                        </select></div>
+                    <div class="form-group"><label>Publisher</label><select id="ExcludePublisher">
+                            <option value="false">Cài</option>
+                            <option value="true">Không</option>
+                        </select></div>
+                    <div class="form-group"><label>OneNote</label><select id="ExcludeOneNote">
+                            <option value="false">Cài</option>
+                            <option value="true">Không</option>
+                        </select></div>
+                    <div class="form-group"><label>Teams</label><select id="ExcludeTeams">
+                            <option value="false">Cài</option>
+                            <option value="true">Không</option>
+                        </select></div>
+                    <div class="form-group"><label>OneDrive</label><select id="ExcludeOneDrive">
+                            <option value="false">Cài</option>
+                            <option value="true">Không</option>
+                        </select></div>
+                    <div class="form-group"><label>Lync</label><select id="ExcludeLync">
+                            <option value="true">Không</option>
+                            <option value="false">Cài</option>
+                        </select></div>
+                </div>
+            </div>
+
+            <h2 style="margin-top:30px;">📄 XML Preview</h2>
+            <textarea readonly id="ResultXml"></textarea>
+
+            <footer style="text-align:center; margin-top:40px; padding:20px; border-top:1px solid #333; color:#666;">
+                <p>Modify & Prompt with <strong>Trần Hoàng Thứ</strong> | Code on <strong>Antigravity</strong></p>
+            </footer>
+        </main>
+    </div>
+</body>
+
+</html>

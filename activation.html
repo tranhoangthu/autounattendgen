@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hướng dẫn Kích hoạt Windows & Office</title>
+    <link rel="stylesheet" href="styles/bruh.css">
+    <style>
+        .tip-card {
+            background: #1e1e1e;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .tip-card h3 {
+            color: #0078d4;
+            margin-top: 0;
+        }
+
+        .tip-card code {
+            background: #333;
+            padding: 2px 6px;
+            border-radius: 3px;
+            color: #0f0;
+        }
+
+        .warning-box {
+            background: #3d2c00;
+            border: 1px solid #ffd700;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .warning-box h4 {
+            color: #ffd700;
+            margin: 0 0 10px 0;
+        }
+
+        pre {
+            background: #0d0d0d;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            color: #0f0;
+            font-family: monospace;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>📚 Hướng dẫn Kích hoạt <span style="font-size:12px; color:#666;">Tips & Tricks</span></h1>
+    </header>
+
+    <div class="main-container">
+        <main class="content">
+            <div class="warning-box">
+                <h4>⚠️ Lưu ý quan trọng</h4>
+                <p>Các phương pháp dưới đây chỉ dành cho mục đích học tập và nghiên cứu. Để sử dụng hợp pháp, hãy mua
+                    bản quyền chính hãng từ Microsoft.</p>
+            </div>
+
+            <div class="tip-card">
+                <h3>🪟 Kích hoạt Windows bằng KMS</h3>
+                <p>Mở <strong>Command Prompt (Admin)</strong> và chạy lần lượt các lệnh sau:</p>
+                <pre>slmgr /skms kms.digiboy.ir
+slmgr /ato</pre>
+                <p>Nếu không thành công, thử đặt lại key:</p>
+                <pre>slmgr /ipk &lt;YOUR-KMS-KEY&gt;
+slmgr /skms kms.digiboy.ir
+slmgr /ato</pre>
+            </div>
+
+            <div class="tip-card">
+                <h3>📝 Kích hoạt Office bằng KMS</h3>
+                <p>1. Mở <strong>Command Prompt (Admin)</strong></p>
+                <p>2. Di chuyển đến thư mục Office:</p>
+                <pre>cd "C:\Program Files\Microsoft Office\Office16"</pre>
+                <p>hoặc (Office 32-bit):</p>
+                <pre>cd "C:\Program Files (x86)\Microsoft Office\Office16"</pre>
+                <p>3. Chạy các lệnh sau:</p>
+                <pre>cscript ospp.vbs /sethst:kms.digiboy.ir
+cscript ospp.vbs /act</pre>
+            </div>
+
+            <div class="tip-card">
+                <h3>🔑 Danh sách KMS Client Keys phổ biến</h3>
+                <p><strong>Windows 10/11 Pro:</strong></p>
+                <pre>W269N-WFGWX-YVC9B-4J6C9-T83GX</pre>
+                <p><strong>Windows 10/11 Enterprise:</strong></p>
+                <pre>NPPR9-FWDCX-D2C8J-H872K-2YT43</pre>
+                <p><strong>Windows Server 2019 Standard:</strong></p>
+                <pre>N69G4-B89J2-4G8F4-WWYCC-J464C</pre>
+                <p><strong>Windows Server 2022 Standard:</strong></p>
+                <pre>VDYBN-27WPP-V4HQT-9VMD4-VMK7H</pre>
+            </div>
+
+            <div class="tip-card">
+                <h3>🌐 Công cụ bên thứ 3 (Tự chịu trách nhiệm)</h3>
+                <ul>
+                    <li><strong>MAS (Microsoft Activation Scripts)</strong> -
+                        github.com/massgravel/Microsoft-Activation-Scripts</li>
+                    <li><strong>KMSPico</strong> - Không khuyến khích, nhiều bản bị đính kèm virus</li>
+                    <li><strong>HWIDGEN</strong> - Kích hoạt vĩnh viễn dựa trên Hardware ID</li>
+                </ul>
+                <p style="color:#888;">Lưu ý: Tắt Windows Defender trước khi sử dụng các công cụ này.</p>
+            </div>
+
+            <div class="tip-card">
+                <h3>✅ Kiểm tra trạng thái kích hoạt</h3>
+                <p><strong>Windows:</strong></p>
+                <pre>slmgr /xpr</pre>
+                <p><strong>Office:</strong></p>
+                <pre>cscript ospp.vbs /dstatus</pre>
+            </div>
+
+            <footer style="text-align:center; margin-top:40px; padding:20px; border-top:1px solid #333; color:#666;">
+                <p>Modify & Prompt with <strong>Trần Hoàng Thứ</strong> | Code on <strong>Antigravity</strong></p>
+            </footer>
+        </main>
+    </div>
+</body>
+
+</html>

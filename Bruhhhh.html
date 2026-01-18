@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Autounattend Generator v3.0</title>
+    <style>
+        :root {
+            --bg-dark: #121212;
+            --bg-sidebar: #1e1e1e;
+            --bg-content: #181818;
+            --accent: #0078d4;
+            --text-main: #e0e0e0;
+            --border: #333;
+            --input-bg: #2d2d2d;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* HEADER */
+        header {
+            height: 50px;
+            background-color: #252526;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border);
+        }
+        header h1 { font-size: 16px; margin: 0; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;}
+        .btn-save {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 8px 25px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .btn-save:hover { background-color: #106ebe; }
+
+        /* LAYOUT */
+        .main-container { display: flex; flex: 1; height: calc(100vh - 50px); }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 240px;
+            background-color: var(--bg-sidebar);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+        }
+        .menu-item {
+            padding: 15px 20px;
+            cursor: pointer;
+            color: #aaa;
+            border-left: 3px solid transparent;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .menu-item:hover { background-color: #2a2d2e; color: #fff; }
+        .menu-item.active {
+            background-color: #37373d;
+            color: #fff;
+            border-left-color: var(--accent);
+        }
+
+        /* CONTENT */
+        .content {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+            background-color: var(--bg-content);
+        }
+        .section { display: none; max-width: 900px; animation: fadeIn 0.3s; }
+        .section.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+        h2 { border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-top: 0; font-weight: 500; color: var(--accent); }
+
+        /* FORMS */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 15px; }
+        .form-group { margin-bottom: 15px; }
+        
+        label { display: block; margin-bottom: 6px; font-size: 13px; color: #ccc; }
+        input[type="text"], input[type="password"], select {
+            width: 100%;
+            padding: 8px 10px;
+            background-color: var(--input-bg);
+            border: 1px solid var(--border);
+            color: #fff;
+            border-radius: 2px;
+            box-sizing: border-box;
+            font-size: 13px;
+        }
+        input:focus, select:focus { border-color: var(--accent); outline: none; }
+
+        /* CHECKBOX CARDS */
+        .checkbox-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+        .checkbox-card {
+            background: #252526;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+        .checkbox-card:hover { border-color: #555; }
+        .checkbox-card input { transform: scale(1.2); cursor: pointer; }
+
+        /* DANGER ZONE */
+        .danger-box { border: 1px solid #d13438; background: rgba(209, 52, 56, 0.05); padding: 15px; border-radius: 4px; }
+        .danger-title { color: #d13438; font-weight: bold; font-size: 12px; margin-bottom: 5px; display: block; text-transform: uppercase;}
+
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Autounattend Generator <span style="font-size:12px; color:#666;">v3.0 Pro</span></h1>
+    <button class="btn-save" onclick="generateXML()">💾 Download XML</button>
+</header>
+
+<div class="main-container">
+    <nav class="sidebar">
+        <div class="menu-item active" onclick="showTab('tab-general')">⚙️ Cấu hình chung</div>
+        <div class="menu-item" onclick="showTab('tab-user')">👤 Tài khoản (User)</div>
+        <div class="menu-item" onclick="showTab('tab-oem')">🏷️ Thông tin OEM</div>
+        <div class="menu-item" onclick="showTab('tab-network')">🌐 Mạng & Bảo mật</div>
+        <div class="menu-item" onclick="showTab('tab-tweaks')">🛠️ Tinh chỉnh hệ thống</div>
+        <div class="menu-item" onclick="showTab('tab-win11')">🚀 Bypass Win 11</div>
+        <div class="menu-item" onclick="showTab('tab-disk')">💾 Phân vùng ổ cứng</div>
+    </nav>
+
+    <main class="content">
+        
+        <!-- TAB 1: GENERAL -->
+        <div id="tab-general" class="section active">
+            <h2>Cấu hình cơ bản & Ngôn ngữ</h2>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Kiến trúc (Architecture)</label>
+                    <select id="arch">
+                        <option value="amd64">64-bit (amd64) - Win 7/8/10/11</option>
+                        <option value="x86">32-bit (x86) - Win 7/8/10 cũ</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Product Key (License Key)</label>
+                    <input type="text" id="productKey" placeholder="XXXXX-XXXXX-XXXXX-XXXXX-XXXXX">
+                </div>
+            </div>
+            
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Ngôn ngữ hệ thống (System Language)</label>
+                    <select id="sysLang">
+                        <option value="en-US">English (US)</option>
+                        <option value="vi-VN">Tiếng Việt</option>
+                        <option value="ru-RU">Russian</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Bàn phím (Keyboard Layout)</label>
+                    <select id="keyLayout">
+                        <option value="en-US">US Keyboard</option>
+                        <option value="vi-VN">Vietnamese Keyboard</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Múi giờ (Time Zone)</label>
+                <select id="timezone">
+                    <option value="SE Asia Standard Time">(UTC+07:00) Bangkok, Hanoi, Jakarta</option>
+                    <option value="Russian Standard Time">(UTC+03:00) Moscow, St. Petersburg</option>
+                    <option value="Pacific Standard Time">(UTC-08:00) Pacific Time (US & Canada)</option>
+                </select>
+            </div>
+            <div class="checkbox-card" style="width: fit-content;">
+                <input type="checkbox" id="acceptEula" checked>
+                <span>Tự động chấp nhận EULA (Accept License)</span>
+            </div>
+        </div>
+
+        <!-- TAB 2: USER -->
+        <div id="tab-user" class="section">
+            <h2>Tài khoản & Máy tính</h2>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Computer Name (* = Tự động)</label>
+                    <input type="text" id="compName" value="*">
+                </div>
+                <div class="form-group">
+                    <label>Workgroup</label>
+                    <input type="text" id="workgroup" value="WORKGROUP">
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>User Name</label>
+                    <input type="text" id="username" value="User">
+                </div>
+                <div class="form-group">
+                    <label>Password (Để trống = Không pass)</label>
+                    <input type="text" id="password">
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>User Group</label>
+                    <select id="usergroup">
+                        <option value="Administrators">Administrators</option>
+                        <option value="Users">Standard Users</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Account Description</label>
+                    <input type="text" id="userDesc" value="Local Admin Account">
+                </div>
+            </div>
+
+            <div class="checkbox-grid">
+                <label class="checkbox-card"><input type="checkbox" id="autologon" checked> Auto Logon</label>
+                <label class="checkbox-card"><input type="checkbox" id="copyProfile" checked> Copy Profile (Áp dụng setting cho mọi user)</label>
+            </div>
+        </div>
+
+        <!-- TAB 3: OEM -->
+        <div id="tab-oem" class="section">
+            <h2>Thông tin OEM (Hiển thị trong System Properties)</h2>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Manufacturer</label>
+                    <input type="text" id="oemMan" value="Custom Build">
+                </div>
+                <div class="form-group">
+                    <label>Model</label>
+                    <input type="text" id="oemModel" value="Pro Edition">
+                </div>
+            </div>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Support URL</label>
+                    <input type="text" id="oemUrl" placeholder="http://example.com">
+                </div>
+                <div class="form-group">
+                    <label>Support Phone</label>
+                    <input type="text" id="oemPhone" placeholder="123-456-7890">
+                </div>
+            </div>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Support Hours</label>
+                    <input type="text" id="oemHours" value="8:00 - 17:00">
+                </div>
+                <div class="form-group">
+                    <label>Path to Logo (.bmp 120x120)</label>
+                    <input type="text" id="oemLogo" value="C:\Windows\System32\oemlogo.bmp">
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 4: NETWORK -->
+        <div id="tab-network" class="section">
+            <h2>Mạng & Bảo mật</h2>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Network Location</label>
+                    <select id="netLoc">
+                        <option value="Home">Home Network</option>
+                        <option value="Work">Work Network (Khuyên dùng)</option>
+                        <option value="Other">Public/Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Computer Protection (Windows Update)</label>
+                    <select id="protectPc">
+                        <option value="3">3 - Tắt tự động Update (Khuyên dùng)</option>
+                        <option value="1">1 - Bật Recommended Settings</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="checkbox-grid">
+                <label class="checkbox-card"><input type="checkbox" id="skipWifi" checked> Skip Wi-Fi Settings (OOBE)</label>
+                <label class="checkbox-card"><input type="checkbox" id="disableFirewall" checked> Disable Firewall (Tắt tường lửa)</label>
+                <label class="checkbox-card"><input type="checkbox" id="disableDefender" checked> Disable Windows Defender</label>
+                <label class="checkbox-card"><input type="checkbox" id="disableUAC" checked> Disable UAC (Không hỏi quyền Admin)</label>
+            </div>
+        </div>
+
+        <!-- TAB 5: TWEAKS -->
+        <div id="tab-tweaks" class="section">
+            <h2>Tinh chỉnh hệ thống & OOBE</h2>
+            <div class="checkbox-grid">
+                <label class="checkbox-card"><input type="checkbox" id="hideEula" checked> Hide EULA Page</label>
+                <label class="checkbox-card"><input type="checkbox" id="hideOnline" checked> Hide Online Account Screens</label>
+                <label class="checkbox-card"><input type="checkbox" id="skipMachine" checked> Skip Machine OOBE</label>
+                <label class="checkbox-card"><input type="checkbox" id="skipUser" checked> Skip User OOBE</label>
+                <label class="checkbox-card"><input type="checkbox" id="enableRDP" checked> Enable Remote Desktop</label>
+                <label class="checkbox-card"><input type="checkbox" id="disableRestore" checked> Disable System Restore</label>
+                <label class="checkbox-card"><input type="checkbox" id="showExt" checked> Show File Extensions</label>
+                <label class="checkbox-card"><input type="checkbox" id="highPerf"> High Performance Power Plan</label>
+            </div>
+        </div>
+
+        <!-- TAB 6: WIN 11 -->
+        <div id="tab-win11" class="section">
+            <h2>Windows 11 Bypass (LabConfig)</h2>
+            <p style="color:#888; font-size:12px; margin-bottom:15px;">Tự động chèn Registry vào bộ cài để cài Win 11 trên máy không hỗ trợ.</p>
+            <div class="checkbox-grid">
+                <label class="checkbox-card"><input type="checkbox" id="bpTPM" checked> Bypass TPM Check</label>
+                <label class="checkbox-card"><input type="checkbox" id="bpSecure" checked> Bypass Secure Boot</label>
+                <label class="checkbox-card"><input type="checkbox" id="bpRam" checked> Bypass RAM Check</label>
+                <label class="checkbox-card"><input type="checkbox" id="bpStorage" checked> Bypass Storage Check</label>
+                <label class="checkbox-card"><input type="checkbox" id="bpNRO" checked> BypassNRO (Cài Offline)</label>
+            </div>
+        </div>
+
+        <!-- TAB 7: DISK -->
+        <div id="tab-disk" class="section">
+            <h2>Phân vùng ổ cứng</h2>
+            <div class="danger-box">
+                <span class="danger-title">⚠️ Cảnh báo quan trọng</span>
+                <label class="checkbox-card" style="background:transparent; border:none; padding-left:0;">
+                    <input type="checkbox" id="wipeDisk">
+                    <span style="color:#ff5555; font-weight:bold;">WIPE DISK 0 (Xóa sạch ổ cứng số 0 và cài đè)</span>
+                </label>
+                <p style="font-size:12px; color:#aaa; margin-top:5px;">
+                    - Bỏ chọn: Quá trình cài đặt sẽ dừng ở bước chọn ổ đĩa (An toàn).<br>
+                    - Chọn: Tự động xóa sạch dữ liệu ổ đầu tiên và chia lại phân vùng (Chỉ dùng cho máy mới/trống).
+                </p>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<script>
+    // Tab Logic
+    function showTab(id) {
+        document.querySelectorAll('.section').forEach(el => el.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        document.querySelectorAll('.menu-item').forEach(el => el.classList.remove('active'));
+        event.currentTarget.classList.add('active');
+    }
+
+    // Command Helpers
+    let cmdOrder = 1;
+    function addReg(path, key, val, type = 'REG_DWORD') {
+        let cmd = `cmd /c reg add "${path}" /v "${key}" /t ${type} /d "${val}" /f`;
+        return `<RunSynchronousCommand wcm:action="add"><Order>${cmdOrder++}</Order><Path>${cmd}</Path></RunSynchronousCommand>`;
+    }
+    
+    function addCmd(command) {
+        return `<RunSynchronousCommand wcm:action="add"><Order>${cmdOrder++}</Order><Path>${command}</Path></RunSynchronousCommand>`;
+    }
+
+    function generateXML() {
+        cmdOrder = 1; // Reset
+
+        // 1. GET VARIABLES
+        const arch = document.getElementById('arch').value;
+        const key = document.getElementById('productKey').value;
+        const sysLang = document.getElementById('sysLang').value;
+        const keyLayout = document.getElementById('keyLayout').value;
+        const timezone = document.getElementById('timezone').value;
+        
+        const compName = document.getElementById('compName').value || "*";
+        const workgroup = document.getElementById('workgroup').value;
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+        const userGroup = document.getElementById('usergroup').value;
+        const userDesc = document.getElementById('userDesc').value;
+        const copyProfile = document.getElementById('copyProfile').checked;
+        
+        const oemMan = document.getElementById('oemMan').value;
+        const oemModel = document.getElementById('oemModel').value;
+        const oemUrl = document.getElementById('oemUrl').value;
+        const oemPhone = document.getElementById('oemPhone').value;
+        const oemHours = document.getElementById('oemHours').value;
+        const oemLogo = document.getElementById('oemLogo').value;
+        
+        const netLoc = document.getElementById('netLoc').value;
+        const protectPc = document.getElementById('protectPc').value;
+
+        // 2. DISK CONFIG
+        let diskXML = "";
+        if(document.getElementById('wipeDisk').checked) {
+            diskXML = `
+            <DiskConfiguration>
+                <Disk wcm:action="add">
+                    <DiskID>0</DiskID>
+                    <WillWipeDisk>true</WillWipeDisk>
+                    <CreatePartitions>
+                        <CreatePartition wcm:action="add"><Order>1</Order><Type>Primary</Type><Extend>true</Extend></CreatePartition>
+                    </CreatePartitions>
+                    <ModifyPartitions>
+                        <ModifyPartition wcm:action="add"><Order>1</Order><PartitionID>1</PartitionID><Format>NTFS</Format><Label>Windows</Label><Letter>C</Letter></ModifyPartition>
+                    </ModifyPartitions>
+                </Disk>
+            </DiskConfiguration>
+            <ImageInstall><OSImage><InstallTo><DiskID>0</DiskID><PartitionID>1</PartitionID></InstallTo></OSImage></ImageInstall>`;
+        } else {
+            diskXML = `<ImageInstall><OSImage><WillShowUI>OnError</WillShowUI></OSImage></ImageInstall>`;
+        }
+
+        // 3. WinPE Commands (Bypasses)
+        let winPECmds = "";
+        if(document.getElementById('bpTPM').checked) winPECmds += addReg('HKLM\\SYSTEM\\Setup\\LabConfig', 'BypassTPMCheck', '1');
+        if(document.getElementById('bpSecure').checked) winPECmds += addReg('HKLM\\SYSTEM\\Setup\\LabConfig', 'BypassSecureBootCheck', '1');
+        if(document.getElementById('bpRam').checked) winPECmds += addReg('HKLM\\SYSTEM\\Setup\\LabConfig', 'BypassRAMCheck', '1');
+        if(document.getElementById('bpStorage').checked) winPECmds += addReg('HKLM\\SYSTEM\\Setup\\LabConfig', 'BypassStorageCheck', '1');
+        if(document.getElementById('bpNRO').checked) winPECmds += addReg('HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\OOBE', 'BypassNRO', '1');
+
+        // 4. Specialize Commands (Tweaks)
+        let specCmds = "";
+        let specOrder = 1;
+        // Function reset for specialize pass
+        function addSpecReg(path, key, val, type='REG_DWORD') {
+            return `<RunSynchronousCommand wcm:action="add"><Order>${specOrder++}</Order><Path>cmd /c reg add "${path}" /v "${key}" /t ${type} /d "${val}" /f</Path></RunSynchronousCommand>`;
+        }
+
+        if(document.getElementById('disableDefender').checked) {
+            specCmds += addSpecReg('HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows Defender', 'DisableAntiSpyware', '1');
+        }
+        if(document.getElementById('disableUAC').checked) {
+            specCmds += addSpecReg('HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System', 'EnableLUA', '0');
+        }
+        if(document.getElementById('disableRestore').checked) {
+            specCmds += addSpecReg('HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\SystemRestore', 'DisableSR', '1');
+        }
+        if(document.getElementById('enableRDP').checked) {
+            specCmds += addSpecReg('HKLM\\SYSTEM\\CurrentControlSet\\Control\\Terminal Server', 'fDenyTSConnections', '0');
+            specCmds += `<RunSynchronousCommand wcm:action="add"><Order>${specOrder++}</Order><Path>cmd /c netsh advfirewall firewall set rule group="Remote Desktop" new enable=Yes</Path></RunSynchronousCommand>`;
+        }
+        if(document.getElementById('disableFirewall').checked) {
+            specCmds += `<RunSynchronousCommand wcm:action="add"><Order>${specOrder++}</Order><Path>cmd /c netsh advfirewall set allprofiles state off</Path></RunSynchronousCommand>`;
+        }
+        if(document.getElementById('showExt').checked) {
+             specCmds += addSpecReg('HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced', 'HideFileExt', '0');
+        }
+        if(document.getElementById('highPerf').checked) {
+            specCmds += `<RunSynchronousCommand wcm:action="add"><Order>${specOrder++}</Order><Path>cmd /c powercfg -setactive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c</Path></RunSynchronousCommand>`;
+        }
+
+        // 5. XML Template
+        let passwordTag = password ? `<Password><Value>${password}</Value><PlainText>true</PlainText></Password>` : "";
+        let autoLogonTag = document.getElementById('autologon').checked ? `<AutoLogon><Password><Value>${password}</Value><PlainText>true</PlainText></Password><Enabled>true</Enabled><LogonCount>999999</LogonCount><Username>${username}</Username></AutoLogon>` : "";
+        
+        const xmlContent = `<?xml version="1.0" encoding="utf-8"?>
+<unattend xmlns="urn:schemas-microsoft-com:unattend">
+    <settings pass="windowsPE">
+        <component name="Microsoft-Windows-International-Core-WinPE" processorArchitecture="${arch}" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS" xmlns:wcm="http://schemas.microsoft.com/WMIConfig/2002/State" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+            <SetupUILanguage><UILanguage>${sysLang}</UILanguage></SetupUILanguage>
+            <InputLocale>${keyLayout}</InputLocale>
+            <SystemLocale>${sysLang}</SystemLocale>
+            <UILanguage>${sysLang}</UILanguage>
+            <UserLocale>${sysLang}</UserLocale>
+        </component>
+        <component name="Microsoft-Windows-Setup" processorArchitecture="${arch}" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS" xmlns:wcm="http://schemas.microsoft.com/WMIConfig/2002/State" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+            <UserData>
+                <ProductKey><Key>${key}</Key></ProductKey>
+                <AcceptEula>${document.getElementById('acceptEula').checked}</AcceptEula>
+                <FullName>${username}</FullName>
+                <Organization>${oemMan}</Organization>
+            </UserData>
+            ${diskXML}
+            <RunSynchronous>${winPECmds}</RunSynchronous>
+        </component>
+    </settings>
+    <settings pass="specialize">
+        <component name="Microsoft-Windows-Shell-Setup" processorArchitecture="${arch}" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS" xmlns:wcm="http://schemas.microsoft.com/WMIConfig/2002/State" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+            <OEMInformation>
+                <Manufacturer>${oemMan}</Manufacturer>
+                <Model>${oemModel}</Model>
+                <SupportURL>${oemUrl}</SupportURL>
+                <SupportPhone>${oemPhone}</SupportPhone>
+                <SupportHours>${oemHours}</SupportHours>
+                <Logo>${oemLogo}</Logo>
+            </OEMInformation>
+            <ComputerName>${compName}</ComputerName>
+            <TimeZone>${timezone}</TimeZone>
+            <CopyProfile>${copyProfile}</CopyProfile>
+        </component>
+        <component name="Microsoft-Windows-Deployment" processorArchitecture="${arch}" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS" xmlns:wcm="http://schemas.microsoft.com/WMIConfig/2002/State" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+            <RunSynchronous>${specCmds}</RunSynchronous>
+        </component>
+    </settings>
+    <settings pass="oobeSystem">
+        <component name="Microsoft-Windows-Shell-Setup" processorArchitecture="${arch}" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS" xmlns:wcm="http://schemas.microsoft.com/WMIConfig/2002/State" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+            <UserAccounts>
+                <LocalAccounts>
+                    <LocalAccount wcm:action="add">
+                        ${passwordTag}
+                        <Description>${userDesc}</Description>
+                        <DisplayName>${username}</DisplayName>
+                        <Group>${userGroup}</Group>
+                        <Name>${username}</Name>
+                    </LocalAccount>
+                </LocalAccounts>
+            </UserAccounts>
+            ${autoLogonTag}
+            <OOBE>
+                <HideEULAPage>${document.getElementById('hideEula').checked}</HideEULAPage>
+                <HideLocalAccountScreen>${document.getElementById('hideOnline').checked}</HideLocalAccountScreen>
+                <HideOEMRegistrationScreen>${document.getElementById('hideOnline').checked}</HideOEMRegistrationScreen>
+                <HideOnlineAccountScreens>${document.getElementById('hideOnline').checked}</HideOnlineAccountScreens>
+                <HideWirelessSetupInOOBE>${document.getElementById('skipWifi').checked}</HideWirelessSetupInOOBE>
+                <ProtectYourPC>${protectPc}</ProtectYourPC>
+                <SkipMachineOOBE>${document.getElementById('skipMachine').checked}</SkipMachineOOBE>
+                <SkipUserOOBE>${document.getElementById('skipUser').checked}</SkipUserOOBE>
+                <NetworkLocation>${netLoc}</NetworkLocation>
+            </OOBE>
+        </component>
+    </settings>
+</unattend>`;
+
+        downloadFile("autounattend.xml", xmlContent);
+    }
+
+    function downloadFile(filename, text) {
+        var element = document.createElement('a');
+        element.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(text));
+        element.setAttribute('download', filename);
+        element.style.display = 'none';
+        document.body.appendChild(element);
+        element.click();
+        document.body.removeChild(element);
+    }
+</script>
+
+</body>
+</html>

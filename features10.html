@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Features Windows 10/11</title>
+    <link rel="stylesheet" href="styles/bruh.css">
+    <script src="scripts/jquery.min.js"></script>
+    <script src="scripts/common.js"></script>
+    <script src="../Original_Website_Do_not_delete(used for copy feature)/scripts/features10.js"></script>
+    <style>
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 15px;
+        }
+
+        .feature-item {
+            background: #2a2a2a;
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .feature-item label {
+            font-size: 0.9em;
+            color: #ddd;
+        }
+
+        .feature-item select {
+            width: 100%;
+            padding: 8px;
+            background: #1a1a1a;
+            border: 1px solid #444;
+            color: #fff;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Features 10/11 <span style="font-size:12px; color:#666;">v3.0 VN</span></h1>
+        <div>
+            <textarea id="ResultXml" style="display:none"></textarea>
+            <div id="generated" style="display:none"><a id="DownloadLink">Download</a></div>
+            <button class="btn-save" onclick="update(); document.getElementById('DownloadLink').click();">💾 Tải xuống
+                .BAT</button>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <nav class="sidebar">
+            <div class="menu-item" onclick="window.location.href='winxp.html'">💿 Windows XP</div>
+            <div class="menu-item" onclick="window.location.href='winvista.html'">💿 Windows Vista</div>
+            <div class="menu-item" onclick="window.location.href='win7.html'">💿 Windows 7</div>
+            <div class="menu-item" onclick="window.location.href='win8.html'">💿 Windows 8</div>
+            <div class="menu-item" onclick="window.location.href='win81.html'">💿 Windows 8.1</div>
+            <div class="menu-item" onclick="window.location.href='win10.html'">💿 Windows 10/11</div>
+            <div style="border-top:1px solid #333; margin:10px 0;"></div>
+            <div class="menu-item" onclick="window.location.href='keys.html'">🔑 Keys</div>
+            <div class="menu-item" onclick="window.location.href='features7.html'">🔧 Features 7</div>
+            <div class="menu-item" onclick="window.location.href='features8.html'">🔧 Features 8</div>
+            <div class="menu-item active" onclick="window.location.href='features10.html'">🔧 Features 10</div>
+            <div class="menu-item" onclick="window.location.href='power7.html'">⚡ Power Plans</div>
+            <div class="menu-item" onclick="window.location.href='win7services.html'">🛠️ Services</div>
+        </nav>
+
+        <main class="content">
+            <div class="section active">
+                <h2>⚙️ Cấu hình tính năng Windows 10/11</h2>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Vị trí (Location)</label>
+                        <input type="text" id="Location">
+                    </div>
+                    <div class="form-group">
+                        <label>Ghi chú (Notes)</label>
+                        <textarea id="Comments" rows="1">Enter your comments here...</textarea>
+                    </div>
+                </div>
+
+                <hr style="border:0; border-top:1px solid #333; margin:20px 0;">
+
+                <div class="features-grid">
+                    <div class="feature-item"><label>Kiến trúc (Architecture)</label><select id="Architecture">
+                            <option value="x86">32-bit (x86)</option>
+                            <option value="x64">64-bit (x64)</option>
+                        </select></div>
+                    <div class="feature-item"><label>Direct Play</label><select id="DirectPlay">
+                            <option value="Enable">Bật</option>
+                            <option value="Disable" selected>Tắt</option>
+                        </select></div>
+                    <div class="feature-item"><label>Internet Explorer</label><select id="InternetExplorerOptional">
+                            <option value="Enable" selected>Bật</option>
+                            <option value="Disable">Tắt</option>
+                        </select></div>
+                    <div class="feature-item"><label>Thành phần cũ (Legacy Components)</label><select
+                            id="LegacyComponents">
+                            <option value="Enable">Bật</option>
+                            <option value="Disable" selected>Tắt</option>
+                        </select></div>
+
+                    <!-- Hyper-V Section -->
+                    <div class="feature-item"><label>Hyper-V (All)</label><select id="MicrosoftHyperVAll">
+                            <option value="Enable">Bật</option>
+                            <option value="Disable" selected>Tắt</option>
+                        </select></div>
+                    <div class="feature-item"><label>Hyper-V Management Clients</label><select
+                            id="MicrosoftHyperVManagementClients">
+                            <option value="Enable">Bật</option>
+                            <option value="Disable" selected>Tắt</option>
+                        </select></div>
+                    <div class="feature-item"><label>Hyper-V Tools (All)</label><select id="MicrosoftHyperVToolsAll">
+                            <option value="Enable">Bật</option>
+                            <option value="Disable" selected>Tắt</option>
+                        </select></div>
+                    <div class="feature-item"><label>Hyper-V PowerShell</label><select
+                            id="MicrosoftHyperVManagementPowerShell">
+                            <option value="Enable">Bật</option>
+                            <option value="Disable" selected>Tắt</option>
+                        </select></div>
+
+                    <div class="feature-item"><label>Máy khách in Internet</label><select
+                            id="PrintingFoundationInternetPrintingClient">
+                            <option value="Enable" selected>Bật</option>
+                            <option value="Disable">Tắt</option>
+                        </select></div>
+                    <div class="feature-item"><label>Dịch vụ in LPD</label><select
+                            id="PrintingFoundationLPDPrintService">
+                            <option value="Enable">Bật</option>
+                            <option value="Disable" selected>Tắt</option>
+                        </select></div>
+                    <div class="feature-item"><label>Màn hình cổng LPR</label><select
+                            id="PrintingFoundationLPRPortMonitor">
+                            <option value="Enable">Bật</option>
+                            <option value="Disable" selected>Tắt</option>
+                        </select></div>
+                    <div class="feature-item"><label>Tính năng giải trí (Media)</label><select id="MediaPlayback">
+                            <option value="Enable" selected>Bật</option>
+                            <option value="Disable">Tắt</option>
+                        </select></div>
+                    <div class="feature-item"><label>In ra PDF (Print to PDF)</label><select
+                            id="PrintingPrintToPDFServicesFeatures">
+                            <option value="Enable" selected>Bật</option>
+                            <option value="Disable">Tắt</option>
+                        </select></div>
+                    <div class="feature-item"><label>Dịch vụ in ấn</label><select id="PrintingFoundationFeatures">
+                            <option value="Enable" selected>Bật</option>
+                            <option value="Disable">Tắt</option>
+                        </select></div>
+                    <div class="feature-item"><label>Quản lý Scan</label><select id="ScanManagementConsole">
+                            <option value="Enable">Bật</option>
+                            <option value="Disable" selected>Tắt</option>
+                        </select></div>
+                    <div class="feature-item"><label>Telnet Client</label><select id="TelnetClient">
+                            <option value="Enable">Bật</option>
+                            <option value="Disable" selected>Tắt</option>
+                        </select></div>
+                    <div class="feature-item"><label>TFTP Client</label><select id="TFTP">
+                            <option value="Enable">Bật</option>
+                            <option value="Disable" selected>Tắt</option>
+                        </select></div>
+                    <div class="feature-item"><label>Fax và Scan</label><select id="FaxServicesClientPackage">
+                            <option value="Enable">Bật</option>
+                            <option value="Disable" selected>Tắt</option>
+                        </select></div>
+                    <div class="feature-item"><label>Windows Media Player</label><select id="WindowsMediaPlayer">
+                            <option value="Enable" selected>Bật</option>
+                            <option value="Disable">Tắt</option>
+                        </select></div>
+                    <div class="feature-item"><label>PowerShell 2.0</label><select
+                            id="MicrosoftWindowsPowerShellV2Root">
+                            <option value="Enable" selected>Bật</option>
+                            <option value="Disable">Tắt</option>
+                        </select></div>
+                    <div class="feature-item"><label>Windows Search</label><select id="SearchEngineClientPackage">
+                            <option value="Enable" selected>Bật</option>
+                            <option value="Disable">Tắt</option>
+                        </select></div>
+                    <div class="feature-item"><label>Windows TIFF IFilter</label><select id="TIFFIFilter">
+                            <option value="Enable">Bật</option>
+                            <option value="Disable" selected>Tắt</option>
+                        </select></div>
+                    <div class="feature-item"><label>Work Folders Client</label><select id="WorkFoldersClient">
+                            <option value="Enable">Bật</option>
+                            <option value="Disable" selected>Tắt</option>
+                        </select></div>
+                    <div class="feature-item"><label>Dịch vụ XPS</label><select id="PrintingXPSServicesFeatures">
+                            <option value="Enable">Bật</option>
+                            <option value="Disable" selected>Tắt</option>
+                        </select></div>
+                    <div class="feature-item"><label>Trình xem XPS</label><select id="XpsFoundationXpsViewer">
+                            <option value="Enable">Bật</option>
+                            <option value="Disable" selected>Tắt</option>
+                        </select></div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>
